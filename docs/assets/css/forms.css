@@ -1,0 +1,30 @@
+/* Обратная связь для мыши, клавиатуры и касания. Размеры полей не меняются. */
+.field input:not(:disabled), #quick input:not(:disabled) {
+  transition:background-color .2s,box-shadow .2s;
+}
+#quick button[type="submit"] {transition:background-color .2s,color .2s}
+#quick input::placeholder {color:#625951;opacity:1}
+.consent span {transition:color .2s}
+@media (hover:hover) {
+  .field input:enabled:hover {background:#433c36}
+  #quick input:enabled:hover {background:#f1eeea}
+  .consent:hover span {color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+  .consent:hover input:enabled:not(:checked) {background:#e5ded6}
+  .consent:hover input:checked {background:#49413a}
+  .send:enabled:hover, #quick button:enabled:hover {background:var(--ink);color:var(--paper)}
+}
+.field input:enabled:focus {
+  background:#332e29;
+  box-shadow:inset 0 -3px #f1c7a6;
+}
+#quick input:enabled:focus {background:#faf8f6;box-shadow:inset 0 -3px var(--ink)}
+.consent:has(input:focus-visible) span {text-decoration:underline;text-underline-offset:.22em}
+.send:enabled:focus-visible, #quick button:enabled:focus-visible {
+  background:var(--ink);color:var(--paper);text-decoration:underline;text-underline-offset:.22em
+}
+.send:enabled:active, #quick button:enabled:active {background:#443b34;color:var(--paper)}
+@media(forced-colors:active) {
+  :is(.field input,.consent input,.send,#quick input,#quick button):focus-visible {
+    outline:2px solid Highlight;outline-offset:2px
+  }
+}

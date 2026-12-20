@@ -4,7 +4,7 @@ html {scroll-behavior:auto;scrollbar-gutter:stable}
 .atlas {
   position:relative;height:100vh;height:100svh;min-height:440px;isolation:isolate;
   overflow:hidden;overflow:clip;outline:none;
-  --floor:clamp(48px,7.3svh,97px);
+  --floor:clamp(54px,7.3svh,97px);
   --hsize:min(46vw,73svh,960px);
   --mark:clamp(32px,2.52vw,46px);
   --home:clamp(49px,4.25vw,80px);
@@ -138,7 +138,7 @@ html {scroll-behavior:auto;scrollbar-gutter:stable}
   .to-footer {bottom:0;left:55%}
   .to-footer svg {height:27px}
 }
-@media (orientation:landscape) and (max-width:700px) {
+@media (orientation:landscape) and (max-width:855px) and (max-height:570px) {
   .to-footer {left:calc(100% - var(--edge) + 8px);bottom:27%}
 }
 /* Карточка дома. Тот же план повторно используется из кэша. */
@@ -237,4 +237,56 @@ html {scroll-behavior:auto;scrollbar-gutter:stable}
   .caption {bottom:1rem}
   .line p {margin-top:5px}
   .lettering {width:39vw;height:14.2vw}
+}
+
+/* Вертикальную прокрутку обрабатывает браузер, включая выход к подвалу. */
+.location main.routes {height:calc(var(--map-height) + var(--map-travel));overflow:visible}
+.routes .atlas {position:sticky;top:0}
+#route-map {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#route-layer path {
+  fill:none;stroke:#b74321;stroke-width:2px;vector-effect:non-scaling-stroke;
+  stroke-linejoin:round;stroke-linecap:round;opacity:0;transition:opacity .22s
+}
+#route-layer .visible {opacity:1}
+#explore {position:absolute;left:var(--edge);top:calc(var(--nav-h) + 1.4svh)}
+#explore svg {width:1.28em}
+#explore:hover svg {transform:translateY(3px)}
+#open-route svg {transform:rotate(-45deg)}
+#open-route:hover svg {transform:translate(2px,-2px) rotate(-45deg)}
+.tag-link[hidden] {display:none}
+.pin:focus-visible span,.tag-link:focus-visible>span {background:#433c36}
+.pin:focus-visible span {transform:scale(1.09)}
+@media(hover:hover) {
+  .pin:hover span,.tag-link:hover>span {background:#433c36}
+  .pin:hover span {transform:scale(1.09)}
+}
+#map .pin:focus-visible .signature {opacity:1}
+#map .tag-link:focus-visible>span {text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:760px) {
+  #route-layer path {stroke-width:1.75px}
+  #explore {top:calc(var(--nav-h) + 4px)}
+  .pin[data-point="fair"] em {left:4px}
+}
+@media (max-height:570px) and (orientation:landscape) {
+  #explore {top:var(--nav-h);font-size:12px}
+}
+
+@media (orientation:landscape) and (min-width:531px) and (max-width:850px) {
+  .line p {max-width:18ch;text-wrap:balance}
+  .line {gap:12px}
+}
+@media (orientation:landscape) and (min-width:531px) and (max-width:700px) {
+  .line p {font-size:12px}
+  .turns {right:3%}
+}
+@media (max-width:340px) {
+  .line .tag-link>span {font-size:11.5px}
+  .turns {right:2%}
+}
+@media (min-height:571px) and (orientation:landscape) {
+  .to-footer {bottom:min(1.1svh,calc(var(--floor) - 46px))}
+}
+.location:has(main.map-visible) #head {transform:none}
+html[data-keys] #map .turns button:focus-visible svg {
+  color:#b74321;opacity:1;stroke-width:2;transform:translateX(3px)
 }

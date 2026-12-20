@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <title>Локация — Проект 56</title>
-  <meta name="description" content="Дом купца Башкирова на карте Нижнего Новгорода. Большая Печёрская, 56, рядом с Сенной площадью.">
+  <meta name="description" content="Маршруты к дому на Большой Печёрской, 56 от Нижегородского кремля, Чкаловской лестницы и Нижегородской ярмарки.">
   <link rel="icon" href="assets/art/56.svg">
   <script>
     // При локальном запуске шрифт подключается только через @font-face.
@@ -34,7 +34,7 @@
   </header>
 
   <main>
-    <section class="atlas" id="map" aria-label="Нижний Новгород и дом Башкирова" tabindex="-1">
+    <section class="atlas" id="map" aria-label="Маршруты к дому Башкирова на Большой Печёрской, 56" tabindex="-1">
       <div class="view">
         <svg id="city-plan" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -356,15 +356,23 @@
         <span class="water" aria-hidden="true">Волга</span>
         <span class="water" aria-hidden="true">Ока</span>
         <div class="wash"></div>
+        <svg id="route-map" aria-hidden="true" focusable="false">
+          <g id="route-layer">
+            <path data-route="kremlin" d="M1138.075 673.69 L1164.2 697.8 1175.4 702 1188.5 701.8 1197.2 696.4 1205.2 686.6 1257 692.4 1270.5 671.4 1300.4 674 1355.9 678.2 1401 681.3 1440 683.9 1518.8 689.5 1537.1 690.8 1536.235 687.53"/>
+            <path data-route="stairs" d="M1189.004 624.79 L1195.9 639.6 1195.3 641.9 1280.8 630 1306.1 632.5 1303.6 650.3 1358.2 657.5 1404.5 663.4 1481.1 673.1 1511.4 676.8 1516.4 679 1519 682.2 1518.8 689.5 1537.1 690.8 1536.235 687.53"/>
+            <path data-route="fair" d="M677.711 747.67 L676.5 740.6 693.9 706.9 732.9 716 880.8 760.8 891.4 747.3 930.3 708.9 973.1 681.6 988.2 691.4 1010.2 679.3 1047.5 664.5 1056.5 676.1 1060.1 690.2 1063.6 695 1076.9 705.1 1103.2 721.6 1112.2 722.2 1143.3 716.3 1164.2 697.8 1175.4 702 1188.5 701.8 1197.2 696.4 1205.2 686.6 1257 692.4 1270.5 671.4 1300.4 674 1355.9 678.2 1401 681.3 1440 683.9 1518.8 689.5 1537.1 690.8 1536.235 687.53"/>
+          </g>
+        </svg>
         <div class="places" role="group" aria-label="Объекты на карте">
           <button class="pin house" data-point="house" aria-label="Дом Башкирова, 56" aria-pressed="false"><span><svg viewBox="617 273 366 320" aria-hidden="true" focusable="false" class="art signature" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M645.542 358.428H782.476V375.051H644.662L630.45 437.805C651.581 418.264 672.338 409.62 703.905 409.62C757.882 409.62 800.058 447.199 800.058 500.412C800.058 554.203 755.56 592.098 705.636 592.098C679.433 592.098 659.216 582.081 642.758 573.989C614.915 559.075 619.622 586.32 619.622 592.098H617V472.973H619.622C619.622 545.103 649.399 589.433 705.636 589.433C752.84 589.433 784.04 542.827 784.04 500.412C784.04 450.865 747.729 415.779 703.905 415.779C668.418 415.779 653.318 421.216 626.188 444.544L645.542 358.428Z"/><path fill-rule="evenodd" d="M894.506 284.377L892.312 286.525C885.156 280.891 868.553 275.686 850.186 275.686C789.872 275.686 750.497 322.062 750.497 401.328C762.305 349.238 803.216 329.933 831.246 329.933C890.182 329.933 925.468 370.338 925.468 420.922C925.468 476.789 878.996 510.686 831.88 510.686C766.703 510.686 734.613 457.621 734.613 394.443C734.613 334.619 771.219 273 850.186 273C862.974 273 883.848 276.349 894.506 284.377ZM909.377 420.922C909.377 369.922 874.872 338.02 831.246 338.02C781.996 338.02 752.67 379.211 752.67 424.001C752.67 471.753 787.772 507.755 831.88 507.755C868.867 507.755 909.377 478.868 909.377 420.922Z"/><path fill-rule="evenodd" d="M818.484 563.198V539.918H835.054V563.198H832.331V542.485H821.252V563.198H818.484Z"/><path fill-rule="evenodd" d="M850.801 563.198V539.924H856.537C862.768 539.924 864.924 542.815 864.924 546.82C864.924 550.281 862.928 554.139 855.944 554.139H853.569V563.198H850.801ZM853.569 542.423V551.643H855.944C862.075 551.643 862.07 548.306 862.07 546.82C862.07 544.999 861.021 542.423 856.854 542.423H853.569Z"/><path fill-rule="evenodd" d="M888.271 539.629C894.895 539.629 898.402 544.548 898.402 551.547C898.402 558.68 894.713 563.478 888.271 563.478C881.914 563.478 878.074 559.243 878.074 551.547C878.074 544.314 881.528 539.629 888.271 539.629ZM888.271 542.149C894.029 542.149 895.498 546.887 895.498 551.547C895.498 556.689 893.71 560.997 888.271 560.997C882.884 560.997 880.974 556.883 880.974 551.547C880.974 545.976 883.018 542.149 888.271 542.149Z"/><path fill-rule="evenodd" d="M912.57 539.918H924.907V542.488H915.333V549.81H924.359V552.279H915.333V560.643H924.907V563.193H912.57V539.918Z"/><path fill-rule="evenodd" d="M939.441 539.918H942.211V551.269L951.989 539.918H955.104L945.511 551.263L955.589 563.194H952.269L942.211 551.377V563.194H939.441V539.918Z"/><path fill-rule="evenodd" d="M965.461 539.918H981.999V542.488H975.145V563.193H972.382V542.488H965.461V539.918Z"/></svg></span><em>Дом Башкирова</em></button>
-          <button class="pin" data-point="kremlin" aria-label="Нижегородский кремль" aria-pressed="false"><span>01</span><em>Кремль</em></button>
-          <button class="pin" data-point="stairs" aria-label="Чкаловская лестница" aria-pressed="false"><span>02</span><em>Чкаловская лестница</em></button>
-          <button class="pin" data-point="fair" aria-label="Нижегородская ярмарка" aria-pressed="false"><span>03</span><em>Нижегородская ярмарка</em></button>
+          <button class="pin" data-point="kremlin" aria-label="01 Кремль. Показать маршрут к дому № 56" aria-pressed="false"><span>01</span><em>Кремль</em></button>
+          <button class="pin" data-point="stairs" aria-label="02 Чкаловская лестница. Показать маршрут к дому № 56" aria-pressed="false"><span>02</span><em>Чкаловская лестница</em></button>
+          <button class="pin" data-point="fair" aria-label="03 Нижегородская ярмарка. Показать маршрут к дому № 56" aria-pressed="false"><span>03</span><em>Нижегородская ярмарка</em></button>
         </div>
       </div>
       <div class="overlay block">
         <button id="reset-map" class="dismiss" hidden>Весь город <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M3 21L21 3"/></svg></button>
+        <button id="explore" type="button" class="dismiss">Листайте маршруты <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 14l8 8 8-8"/></svg></button>
         <div class="caption">
           <h1 class="lettering" aria-live="polite" aria-atomic="true">
             <span class="sr" id="place-name">Нижний Новгород</span>
@@ -375,11 +383,12 @@
             <img src="assets/map/fair.svg" alt="">
           </h1>
           <div class="line">
-            <p id="subtitle">Большая Печёрская, 56</p>
+            <p id="subtitle">Три маршрута к дому № 56</p>
+            <a class="tag-link" id="open-route" target="_blank" rel="noopener noreferrer" hidden><span>В Яндекс Карты<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M20 4l8 8-8 8M28 12H4"/></svg></span></a>
             <button type="button" class="tag-link" id="action" aria-haspopup="dialog" aria-controls="directions"><span><span id="action-title">Как добраться</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M20 4l8 8-8 8M28 12H4"/></svg></span></button>
           </div>
         </div>
-        <div class="turns" role="group" aria-label="Переход между видами карты">
+        <div class="turns" role="group" aria-label="Выбор маршрута">
           <button id="prev" aria-label="Предыдущий вид"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M20 4l8 8-8 8M28 12H4"/></svg></button>
           <div class="numerals" aria-hidden="true"><span id="number">01</span><span class="slash">/</span><span>05</span></div>
           <button id="next" aria-label="Следующий вид"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M20 4l8 8-8 8M28 12H4"/></svg></button>

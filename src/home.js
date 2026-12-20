@@ -210,6 +210,7 @@ import { project56 } from "./site.js";
     const initial=!activeKey;
     activeKey=key;
     rows.forEach(el=>{
+      el.classList.toggle('is-preview',el===row);
       if(!el.hasAttribute('href'))el.setAttribute('aria-pressed',String(el===row));
     });
     layouts[key].forEach(([id,x,y,w,h,center],i)=>{
@@ -223,6 +224,10 @@ import { project56 } from "./site.js";
       part.front=1-part.front;
     });
   }
+  one('.sections').addEventListener('pointerleave',()=>{
+    const focused=one('.sections a:focus-visible');
+    if(focused)preview(focused);
+  });
   rows.forEach((row,i)=>{
     row.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')preview(row)});
     row.addEventListener('focus',()=>preview(row));

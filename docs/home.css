@@ -125,3 +125,17 @@
   .space-text span:nth-of-type(1) {margin-left:11ch}
   .space-text span:nth-of-type(3) {margin-left:5.5ch}
 }
+
+/* Активная строка меню остаётся на месте, сдвигается только надпись. */
+.sections a {transition:color .2s}
+.sections .name {transition:transform .32s var(--speed)}
+.sections a:active,.sections a.is-preview:focus-visible {color:#b74321;--label-shift:clamp(4px,.6vw,10px)}
+@media (hover:hover) {
+  .sections a.is-preview:hover {color:#b74321;--label-shift:clamp(4px,.6vw,10px)}
+}
+.sections a .name {transform:translateX(var(--label-shift,0px))}
+html[data-keys] .sections a:focus-visible .name {opacity:1}
+.sections a:focus-visible .ordinal {text-decoration:underline;text-underline-offset:.22em}
+@media(prefers-reduced-motion:reduce) {
+  .sections a .name {transform:none}
+}

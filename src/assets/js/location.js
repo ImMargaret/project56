@@ -10,42 +10,37 @@ import "./site.js";
   const rivers = [...atlas.querySelectorAll('.water')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5)');
+  const story=atlas.parentElement, explore=$('#explore'), routeLink=$('#open-route');
+  const routeLayer=$('#route-layer'), paths=[...routeLayer.querySelectorAll('path')];
+  // Нумерация исходных иллюстраций и маркеров не зависит от порядка прокрутки.
   const views = [
-    {key:'city',    title:'Нижний Новгород',      sub:'Большая Печёрская, 56',      x:1107,     y:684,    zoom:1},
-    {key:'house',   title:'Дом Башкирова',        sub:'Большая Печёрская, 56',      x:1536.235, y:687.53, zoom:2.55},
-    {key:'kremlin', title:'Нижегородский кремль', sub:'Исторический центр города',   x:1138.075, y:673.69, zoom:2.02},
-    {key:'stairs',  title:'Чкаловская лестница',  sub:'Верхне-Волжская набережная', x:1189.004, y:624.79, zoom:2.47},
-    {key:'fair',    title:'Нижегородская ярмарка',sub:'Заречная часть города',      x:677.711,  y:747.67, zoom:1.88}
+    {key:'city',    title:'Нижний Новгород'},
+    {key:'house',   title:'Дом Башкирова', x:1536.235,y:687.53},
+    {key:'kremlin', title:'Нижегородский кремль', x:1138.075,y:673.69, origin:'56.327015,44.005741'},
+    {key:'stairs',  title:'Чкаловская лестница',  x:1189.004,y:624.79, origin:'56.331066,44.009457'},
+    {key:'fair',    title:'Нижегородская ярмарка',x:677.711,y:747.67, origin:'56.328325,43.961313'}
   ];
+  const order=[0,2,3,4,1], house=views[1], address='Большая Печёрская, 56';
+  const destination='56.322609,44.035613';
   const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
-  let w,h,nav,compact,small,base,camera,frame=0,index=0;
-  let boardTop=0;
-  const target=i=>{
-    const v=views[i];
-    const focus=i!==0;
-    let scale=base*v.zoom;
-    let angle=0, ax=focus ? .638 : .511, ay=small ? .404 : .415;
-    if(compact){
-      ax=focus ? .52 : .51;
-      ay=focus ? .36 : .375;
-      if(focus){
-        scale=clamp(w/420,.83,1.7)*v.zoom*.72;
-        angle=-.15;
-      }else{
-        angle=-clamp(.24+(h/w-1.18)*.68,.22,.93);
-        scale=Math.min(w*.372/(431*Math.cos(angle)+9),h*.17/(430*Math.abs(Math.sin(angle))+8),w/680);
-      }
+  let w,h,nav,compact,small,base,camera,frame=0,index=0,boardTop=0,stride=0;
+  function target(i){
+    const ceiling=nav+(small?30:54), floor=boardTop-(small?8:18);
+    const center=(ceiling+floor)/2;
+    if(i===1){
+      return [house.x,house.y,compact?clamp(w/420,.83,1.7)*1.84:base*2.03,
+        compact?-.15:0,w*(compact ? .5 : .66),center];
     }
-    if(!focus&&compact&&h<665)ay=.35;
-    if(!focus&&small&&h<365)ay=.39;
-    if(i===4&&!compact)ax=.47;
-    if(!compact && i===1){
-      ax=.693;
-      scale=base*2.03;
-    }
-    if(!compact && i===3){ax=.648;ay=.407}
-    return [v.x,v.y,scale,angle,ax*w,ay*h];
-  };
+    // Кадрируем обе точки. В портрете поворачиваем план целиком.
+    const start=views[i||4], dx=house.x-start.x,dy=house.y-start.y;
+    const inset=compact?Math.max(42,w*.115):w*(i ? .143 : .18);
+    const roomX=w-2*inset,roomY=Math.max(36,floor-ceiling-(small?48:78));
+    const angle=compact?-Math.min(.94,Math.atan2(roomY,roomX)):0;
+    const horizontal=Math.abs(dx*Math.cos(angle)-dy*Math.sin(angle));
+    const vertical=Math.abs(dx*Math.sin(angle)+dy*Math.cos(angle));
+    const scale=Math.min(roomX/horizontal,roomY/Math.max(vertical,small?60:92));
+    return [(start.x+house.x)*.5,(start.y+house.y)*.5,scale,angle,w*.5,center];
+  }
   // Геометрия и маркеры используют одну проекцию. SVG рисуется в координатах окна.
   const layer=$('#plan-layer'), flight=$('.flight');
   if(!motion.matches && flight.decode) flight.decode().catch(()=>{});
@@ -63,12 +58,13 @@ import "./site.js";
     flight.style.visibility=moving?'visible':'hidden';
     if(moving) flight.style.transform='matrix('+[a,b,-b,a,tx,ty].join(',')+') translateZ(0)';
     else layer.setAttribute('transform','matrix('+[a,b,-b,a,tx,ty].join(' ')+')');
+    routeLayer.setAttribute('transform','matrix('+[a,b,-b,a,tx,ty].join(' ')+')');
     const zoom=clamp(k/(compact ? .64 : 1.04),.62,1.45);
     for(let i=0;i<2;i++){
       const label=rivers[i], [x,y]=i?project(811,793):project(1310,516);
       const angle=i?theta+.08:theta-.148;
       const fs=(i?19:27)*zoom;
-      const inFrame=x>fs*2 && x<w-fs*2 && y>nav+23 && y<h*.628 &&
+      const inFrame=index===0 && x>fs*2 && x<w-fs*2 && y>nav+23 && y<h*.628 &&
         !(x<w*.61 && y>boardTop-12) && !(i&&small&&h<430);
       label.style.opacity=inFrame?'.96':'0';
       label.style.fontSize=fs+'px';
@@ -78,15 +74,15 @@ import "./site.js";
     // Минимальный интервал между двумя соседними точками на маленьком экране.
     const delta=Math.hypot(xy[1][0]-xy[2][0],xy[1][1]-xy[2][1]);
     const gap=Math.max(0,((small?43:53)-delta)/2);
-    if(gap){
+    if(!index&&gap){
       const vx=(xy[1][0]-xy[2][0])/delta,vy=(xy[1][1]-xy[2][1])/delta;
       xy[1][0]+=vx*gap;xy[1][1]+=vy*gap;
       xy[2][0]-=vx*gap;xy[2][1]-=vy*gap;
     }
     pins.forEach((pin,n)=>{
       const [x,y]=xy[n],pad=n?23:34;
-      const visible=x>pad&&x<w-pad&&y>nav+pad&&y<h*(compact ? .63 : .735)
-        && !(index && n+1!==index && x<w*.53 && y>boardTop-30);
+      const visible=(!index || !n || index===n+1) && x>pad && x<w-pad &&
+        y>nav+Math.min(pad,24) && y<boardTop-10;
       pin.style.transform='translate3d('+x+'px,'+y+'px,0)';
       const vis=visible?'visible':'hidden';
       if(pin.style.visibility!==vis)pin.style.visibility=vis;
@@ -98,6 +94,15 @@ import "./site.js";
     compact=portrait.matches;small=!compact&&h<571;
     boardTop=$('.caption').offsetTop;
     base=Math.min(w/1330,h/(small?580:690));
+    const newStride=clamp(Math.round(h*.46),210,510);
+    const wasOnMap=stride && scrollY<=stride*(order.length-1);
+    const moved=stride && newStride!==stride;
+    stride=newStride;
+    story.style.setProperty('--map-height',h+'px');
+    story.style.setProperty('--map-travel',(order.length-1)*stride+'px');
+    story.classList.add('routes');
+    story.classList.toggle('map-visible',scrollY<=stride*(order.length-1));
+    if(wasOnMap && moved)scrollTo({top:order.indexOf(index)*stride,behavior:'instant'});
     draw(target(index));
   }
   function fly(i,instant=false){
@@ -119,31 +124,57 @@ import "./site.js";
     }
     frame=requestAnimationFrame(paint);
   }
-  function select(n,instant=false){
-    const i=(n+views.length)%views.length;
+  function select(i,instant=false){
     if(i===index&&!instant)return;
-    if(!instant)atlas.classList.add("ready");
-    const v=views[i];
+    if(!instant)atlas.classList.add('ready');
+    const v=views[i], step=order.indexOf(i);
     index=i;
     atlas.dataset.view=v.key;
     atlas.classList.toggle('near',i!==0);
-    if(!i && document.activeElement===reset)atlas.focus({preventScroll:true});
+    const active=document.activeElement;
     reset.hidden=i===0;
+    explore.hidden=i!==0;
     titles.forEach((el,j)=>el.classList.toggle('on',i===j));
+    paths.forEach(path=>path.classList.toggle('visible',!i || path.dataset.route===v.key));
     pins.forEach((pin,j)=>{
       pin.classList.toggle('is-active',j+1===i);
       pin.setAttribute('aria-pressed',String(j+1===i));
       if(!j)pin.setAttribute('aria-label',i===1?'Дом Башкирова. Как добраться':'Дом Башкирова, 56');
     });
-    $('#place-name').textContent=v.title;
-    $('#number').textContent=String(i+1).padStart(2,'0');
-    $('#subtitle').textContent=v.sub;
-    $('#action-title').textContent=i<2?'Как добраться':'К дому 56';
-    if(i<2)action.setAttribute('aria-haspopup','dialog');else action.removeAttribute('aria-haspopup');
-    $('#prev').setAttribute('aria-label','Назад. '+views[(i+4)%5].title);
-    $('#next').setAttribute('aria-label','Дальше. '+views[(i+1)%5].title);
+    $('#place-name').textContent=v.origin ? v.title+'. Пешком до дома на Большой Печёрской, 56' : v.title;
+    $('#number').textContent=String(step+1).padStart(2,'0');
+    $('#subtitle').textContent=!i?'Три маршрута к дому № 56':v.origin?'Пешком до Большой Печёрской, 56':address;
+    routeLink.hidden=!v.origin;
+    action.hidden=!!v.origin;
+    if(v.origin){
+      routeLink.href='https://yandex.ru/maps/47/nizhny-novgorod/?rtext='+v.origin+'~'+destination+'&rtt=pd';
+      routeLink.setAttribute('aria-label','В Яндекс Карты. Пешком от ориентира «'+v.title+'» до дома № 56, в новой вкладке');
+    }
+    $('#prev').setAttribute('aria-label','Назад. '+views[order[(step+order.length-1)%order.length]].title);
+    $('#next').setAttribute('aria-label','Дальше. '+views[order[(step+1)%order.length]].title);
+    if(active===action && action.hidden)routeLink.focus({preventScroll:true});
+    else if(active===routeLink && routeLink.hidden) action.focus({preventScroll:true});
+    else if(active===explore || active===reset || (i && pins.indexOf(active)>0 && pins.indexOf(active)!==i-1)){
+      (i?reset:explore).focus({preventScroll:true});
+    }
     fly(i,instant);
   }
+  // Нативный скролл колеса, трекпада и сенсорного экрана. Стрелки сдвигают
+  // страницу на ту же позицию, поэтому при смене способа ввода нет скачка.
+  function go(i,instant=false){
+    window.scrollTo({top:order.indexOf(i)*stride,behavior:'instant'});
+    select(i,instant);
+  }
+  function advance(dir){
+    go(order[(order.indexOf(index)+dir+order.length)%order.length]);
+  }
+  function sync(){
+    if(!stride || dialog.open)return;
+    story.classList.toggle('map-visible',scrollY<=stride*(order.length-1));
+    const step=clamp(Math.round(scrollY/stride),0,order.length-1);
+    select(order[step]);
+  }
+  window.addEventListener('scroll',sync,{passive:true});
   function directions(){
     if(!dialog.open)dialog.showModal();
   }
@@ -151,7 +182,7 @@ import "./site.js";
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   let copyNotice;
   coords.onclick=async()=>{
-    const label=coords.firstElementChild, value='56.322609, 44.035613';
+    const label=coords.firstElementChild, value=destination.replace(',',', ');
     try{
       await navigator.clipboard.writeText(value);
       label.textContent='Скопировано';
@@ -163,13 +194,14 @@ import "./site.js";
     }
     clearTimeout(copyNotice);copyNotice=setTimeout(()=>{label.textContent=value},1400);
   };
-  reset.onclick=()=>select(0);
-  $('#prev').onclick=()=>select(index-1);
-  $('#next').onclick=()=>select(index+1);
-  action.onclick=()=>index<2?directions():select(1);
+  reset.onclick=()=>go(0);
+  explore.onclick=()=>advance(1);
+  $('#prev').onclick=()=>advance(-1);
+  $('#next').onclick=()=>advance(1);
+  action.onclick=directions;
   pins.forEach((pin,j)=>pin.onclick=()=>{
-    if(j+1===index){if(!j)directions();else select(0)}
-    else select(j+1);
+    if(j+1===index){if(!j)directions();else go(0)}
+    else go(j+1);
   });
   const footer=$('#footer');
   $('.to-footer').addEventListener('click',e=>{
@@ -178,47 +210,19 @@ import "./site.js";
     footer.focus({preventScroll:true});
     footer.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
   });
-  const here=()=>window.scrollY<3&&!document.querySelector('dialog[open]');
-  const back=()=>{
-    window.scrollTo({top:0,behavior:'instant'});
-    select(0);
-  };
   $('.head-links [aria-current]').addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();back();
+    e.preventDefault();go(0);
   });
   window.addEventListener('galleryarrived',()=>select(0,true));
   window.addEventListener('keydown',e=>{
-    if(!here()||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
-    if(e.key==='Escape'||e.key==='Home')select(0);
-    else if(e.key==='ArrowRight'||e.key==='ArrowDown')select(index+1);
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp')select(index-1);
+    if(dialog.open || scrollY>stride*(order.length-1) || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented)return;
+    if(e.key==='Escape'||e.key==='Home')go(0);
+    else if(e.key==='ArrowRight'||(e.key==='ArrowDown'&&index!==1))advance(1);
+    else if(e.key==='ArrowLeft'||(e.key==='ArrowUp'&&index!==0))advance(-1);
     else return;
     e.preventDefault();
   });
-  // Резкий новый импульс прерывает пролёт. Хвост жеста трекпада не листает все места подряд.
-  let wheelAt=-Infinity,wheelSpeed=0,wheelDir=0,wheelSum=0,lastStep=-Infinity,momentum=false;
-  atlas.addEventListener('wheel',e=>{
-    if(!here()||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    const sideways=Math.abs(e.deltaX)>Math.abs(e.deltaY);
-    // Над подписью прокрутка сразу ведёт к подвалу, над картой переключает виды.
-    if(!sideways && e.clientY>=Math.max(boardTop,h*.58))return;
-    const delta=(sideways?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?h:1);
-    if(!delta)return;
-    const speed=Math.abs(delta),dir=Math.sign(delta),now=performance.now(),dt=now-wheelAt;
-    const wheelClick=(speed>=48 && Number.isInteger(delta) && dt>44 && Math.abs(speed-wheelSpeed)<1);
-    if(dt>125||dir!==wheelDir||wheelClick||(now-lastStep>115&&speed>Math.max(7,wheelSpeed*1.65))){
-      momentum=false;wheelSum=0;
-    }
-    wheelAt=now;wheelDir=dir;wheelSpeed=speed;
-    if(!sideways && !momentum && ((index===4&&dir>0)||(index===0&&dir<0)))return;
-    if(e.cancelable)e.preventDefault();
-    if(momentum)return;
-    wheelSum+=speed;
-    if(wheelSum<13)return;
-    momentum=true;lastStep=now;
-    select(index+dir);
-  },{passive:false});
   // Горизонтальные свайпы и перетаскивание. Вертикальная прокрутка телефона остаётся нативной.
   let drag=null;
   atlas.addEventListener('pointerdown',e=>{
@@ -232,15 +236,21 @@ import "./site.js";
     const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
     drag=null;
     if(Math.abs(dx)>Math.max(26,Math.abs(dy)*1.13)){
-      select(index-Math.sign(dx));
-    }else if(Math.abs(dx)<6&&Math.abs(dy)<6&&index)select(0);
+      advance(-Math.sign(dx));
+    }
   });
   window.addEventListener('resize',size,{passive:true});
   motion.addEventListener('change',size);
   if('ResizeObserver' in window)new ResizeObserver(size).observe(atlas);
   document.fonts.ready.then(size);
   size();
-  const hash=location.hash.slice(1);
-  select(Math.max(0,views.findIndex(v=>v.key===hash)),true);
-  if(hash==='address'){select(1,true);directions()}
+  function fromHash(){
+    const hash=location.hash.slice(1);
+    const i=views.findIndex(v=>v.key===hash);
+    if(hash==='address'){go(1,true);directions()}
+    else if(i>=0)go(i,true);
+    else select(order[clamp(Math.round(scrollY/stride),0,order.length-1)],true);
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
 })();
