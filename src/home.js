@@ -26,6 +26,110 @@ import { project56 } from "./site.js";
     nearby(previews,()=>{if(!activeKey)preview(rows[0])},720);
   }
 
+  // У каждого кадра свой темп. Загружаем следующий снимок, только когда блок виден.
+  const sequences={
+    halls:[
+      [61,'Зал с двумя кольцевыми светильниками и книжной стеной'],
+      [10,'Столы под балками вдоль кирпичных арок'],
+      [23,'Солнечный свет на деревянном полу просторного зала'],
+      [50,'Танцевальный зал под светлыми драпировками'],
+      [59,'Камерный зал с проектором и красным ковром'],
+      [18,'Ряды стульев у залитой светом стены']
+    ],
+    bar:[
+      [53,'Игристое разливают по бокалам среди цветов','50% 44%'],
+      [40,'Блюда и бокалы на фуршетном столе у книжных полок','50% 55%'],
+      [24,'Кирпичные колонны и высокие стулья у барной стойки'],
+      [32,'Красные десерты с маленькими белыми цветами'],
+      [30,'Гости беседуют у стойки бара'],
+      [56,'Фрукты, закуски и цветы на фуршетном столе','50% 60%']
+    ]
+  };
+  function setupReel(frame) {
+    const first=one('img',frame);
+    const action=frame.getAttribute('aria-label');
+    const describe=image=>frame.setAttribute('aria-label',image.alt+'. '+action);
+    const slides=[[first.getAttribute('src'),first.alt,getComputedStyle(first).objectPosition],...sequences[frame.dataset.reel]];
+    const delay=frame.dataset.reel==='halls'?1450:1300;
+    first.style.objectPosition=slides[0][2];
+    first.classList.add('current');
+    describe(first);
+    let index=0, visible=false, over=false, keyboard=false, touched=false;
+    let timer, next=null, pending=false;
+    function preload(){
+      if(next)return;
+      const [src,alt,pos]=slides[(index+1)%slides.length];
+      next=new Image();
+      next.alt=alt;
+      next.decoding='async';
+      next.style.objectPosition=pos||'50% 50%';
+      next.src=typeof src==='number' ? (narrow.matches?'./media/medium/'+src+'.webp':photo(src)) : src;
+    }
+    function paused(){
+      return !visible||document.hidden||motion.matches||over||keyboard||touched;
+    }
+    function schedule(){
+      clearTimeout(timer);
+      if(paused()||pending)return;
+      preload();
+      timer=setTimeout(()=>advance(true),delay);
+    }
+    async function advance(automatic=false){
+      if(pending)return;
+      clearTimeout(timer);
+      pending=true;
+      preload();
+      const incoming=next;
+      try {
+        await incoming.decode();
+        if(automatic&&paused()){
+          pending=false;
+          return;
+        }
+        const former=frame.querySelector('.current');
+        former.setAttribute('aria-hidden','true');
+        former.classList.remove('current');
+        frame.append(incoming);
+        incoming.getBoundingClientRect();
+        incoming.classList.add('current');
+        describe(incoming);
+        setTimeout(()=>former.remove(),motion.matches?0:360);
+      } catch (_) { /* Если следующий кадр недоступен, оставляем текущий. */ }
+      index=(index+1)%slides.length;
+      next=null;
+      pending=false;
+      schedule();
+    }
+    frame.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='touch')return;
+      over=true;
+      schedule();
+    });
+    frame.addEventListener('pointerleave',event=>{
+      if(event.pointerType==='touch')return;
+      over=false;
+      schedule();
+    });
+    frame.addEventListener('pointerdown',event=>{touched=event.pointerType==='touch';keyboard=false;schedule()});
+    frame.addEventListener('pointercancel',()=>{touched=false;over=false;schedule()});
+    frame.addEventListener('focus',()=>{keyboard=frame.matches(':focus-visible');schedule()});
+    frame.addEventListener('blur',()=>{keyboard=false;touched=false;schedule()});
+    frame.addEventListener('click',()=>advance());
+    document.addEventListener('pointerdown',event=>{
+      if(touched&&!frame.contains(event.target)){touched=false;schedule()}
+    });
+    document.addEventListener('visibilitychange',schedule);
+    motion.addEventListener('change',schedule);
+    const watcher=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      if(!visible)touched=false;
+      schedule();
+    },{threshold:.05});
+    watcher.observe(frame);
+  }
+  all('[data-reel]').forEach(setupReel);
+
+
   // Первый экран. Траектории рассчитываются под размер окна. У карточек нет нижней маски.
   const orbit=one('#orbit'), hero=one('.hero'), pause=one('#pause');
   const planes=[[9,30,46,15,2,40,5,54,6,24,29,39,22],[26,27,45,34,28,12,43,37,10,51,25,38,4,36,55,17,13,47]];
@@ -175,20 +279,10 @@ import { project56 } from "./site.js";
       [6, 64,11,36,73,'50% 44%'],
       [39, 25,67.3,37,29,'50% 57%']
     ],
-    history: [
-      [17,  0, 4,31,34,'52% 55%'],
-      [13,  0,40.3,31,36,'47% 50%'],
-      [5, 33,25,67,71,'50% 50%']
-    ],
     location: [
       [31,  0, 6,44,74,'55% 60%'],
       [57, 46, 6,30,31,'51% 56%'],
       [25, 46,39.3,54,55,'48% 55%']
-    ],
-    form: [
-      [36,  2,29,30,60,'50% 34%'],
-      [30, 34, 4,66,55,'51% 61%'],
-      [22, 34,61.3,23,35,'50% 33%']
     ],
     events: [
       [37,  0, 3,42,76,'48% 36%'],
@@ -209,10 +303,7 @@ import { project56 } from "./site.js";
     if(activeKey===key)return;
     const initial=!activeKey;
     activeKey=key;
-    rows.forEach(el=>{
-      el.classList.toggle('is-preview',el===row);
-      if(!el.hasAttribute('href'))el.setAttribute('aria-pressed',String(el===row));
-    });
+    rows.forEach(el=>el.classList.toggle('is-preview',el===row));
     layouts[key].forEach(([id,x,y,w,h,center],i)=>{
       const part=tiles[i];
       Object.assign(part.tile.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
@@ -224,18 +315,11 @@ import { project56 } from "./site.js";
       part.front=1-part.front;
     });
   }
-  one('.sections').addEventListener('pointerleave',()=>{
-    const focused=one('.sections a:focus-visible');
-    if(focused)preview(focused);
-  });
   rows.forEach((row,i)=>{
     row.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')preview(row)});
     row.addEventListener('focus',()=>preview(row));
     row.addEventListener('click',()=>preview(row));
     row.addEventListener('keydown',e=>{
-      if(!row.hasAttribute('href')&&(e.key===' '||e.key==='Enter')){
-        e.preventDefault();preview(row);return;
-      }
       const n=rows.length;
       const next={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
       if(next!==undefined){e.preventDefault();rows[next].focus()}

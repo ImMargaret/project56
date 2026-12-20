@@ -11,6 +11,7 @@ import { collection56 } from "./collection.js";
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 760px)');
   const coarse = matchMedia('(pointer: coarse)');
+  const scrollTimeline = CSS.supports('animation-timeline: scroll(root)') && CSS.supports('animation-range: 0px 1px');
   const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
   const wrap = (v,n) => (v % n + n) % n;
   const fmt = v => String(v).padStart(2,'0');
@@ -26,7 +27,7 @@ import { collection56 } from "./collection.js";
   const returning=()=>document.documentElement.hasAttribute('data-top-return');
   let field = false, index = 0, current = 0, target = 0;
   let W, H, mid, step, limit, cycle, cols, pitch, rowH, offset = 0;
-  let start=0, lift=0;
+  let start=0, lift=0, nativeEntry=false;
   const trackY = () => window.scrollY-start;
   let raf = 0, last = 0, snapTimer = 0, resizeFrame = 0, voiceTimer = 0, drag;
   let resting = 0;
@@ -111,6 +112,16 @@ import { collection56 } from "./collection.js";
       limit=Math.max(0,Math.ceil(lastBottom+Math.max(controls+16,rowH*.13)-H));
     }
     start = section.offsetTop;
+    // При входе браузер перемещает всю сцену синхронно с прокруткой.
+    // На телефоне панель остаётся у нижнего края, как и раньше.
+    nativeEntry=scrollTimeline && !mobile && !field && !reduce.matches;
+    stage.classList.toggle('scroll-entry',nativeEntry);
+    if(nativeEntry){
+      const pin=section.getBoundingClientRect().top+window.scrollY;
+      const shift=Math.min(mid-items[0].height/2,pin*.8);
+      stage.style.setProperty('--entry-y',-shift+'px');
+      stage.style.setProperty('--entry-range',(pin-shift/.8)+'px '+pin+'px');
+    }
     section.style.height = (stage.offsetHeight + limit)+'px';
     for(const p of items){
       p.button.style.width = p.width+'px';
@@ -174,7 +185,7 @@ import { collection56 } from "./collection.js";
   // Пока виден заголовок, кадр начинается сразу под ним и плавно выходит
   // на ось просмотра. На закреплённой части страницы смещение равно нулю.
   function entryLift() {
-    return field ? 0 : Math.max(0, Math.min(mid-items[0].height/2, -trackY()*.8));
+    return field || nativeEntry ? 0 : Math.max(0, Math.min(mid-items[0].height/2, -trackY()*.8));
   }
   function paint() {
     const nextLift=entryLift();

@@ -24,13 +24,44 @@
 .still {width:100%;background:#5e3827}
 #gallery {scroll-margin-top:1.5rem}
 .evening .still {aspect-ratio:750/469}
-.evening img {object-position:50% 58.6%}
+.evening .reel img:first-child {object-position:50% 58.6%}
 .bar .still {aspect-ratio:628/438}
-.bar img {object-position:50% 49%}
+.bar .reel img:first-child {object-position:50% 49%}
+
+.reel {position:relative;display:block;overflow:hidden;isolation:isolate;cursor:default}
+.reel img {position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .32s ease}
+.reel img.current {opacity:1;z-index:1}
+.reel img[aria-hidden] {opacity:1;z-index:0}
+.reel:focus-visible {outline:2px solid var(--ink);outline-offset:5px}
+#indextitle picture {display:block}
+.house-intro,.directory {display:grid;grid-template-columns:48.2% 46.4%;justify-content:space-between}
+.house-intro {align-items:start;margin-top:clamp(52px,6.7vw,135px)}
+.facade-photo {aspect-ratio:1280/780}
+.house-copy h3 {font:inherit;margin:0}
+.house-copy p {line-height:1.38;font-size:clamp(1rem,1.21vw,1.4rem);margin-top:1.18em;max-width:43ch;text-wrap:pretty}
+.house-copy h3+p {margin-top:clamp(1.55rem,2.45vw,3rem)}
+@media(max-width:1050px) {
+  #indextitle picture {width:86%;margin-left:4.5%}
+  .facade-photo {aspect-ratio:1.15}
+  .house-copy p {font-size:clamp(.92rem,1.7vw,1rem)}
+}
+@media(max-width:760px) {
+  #indextitle picture {width:auto;margin:0}
+  .house-intro {grid-template-columns:100%;gap:2.1rem;margin-top:clamp(2.2rem,8.5vw,3.5rem)}
+  .facade-photo {aspect-ratio:1280/780}
+  .house-copy {width:100%}
+  .house-copy p {font-size:clamp(.9rem,3.95vw,1rem)}
+  .house-copy h3+p {margin-top:1.2rem}
+  .house-copy p+p {margin-top:.85em}
+  .house-intro figcaption {gap:.45rem}
+  .house-intro .tags span {padding-inline:.58em}
+  .index .directory {margin-top:clamp(3rem,14vw,5.2rem)}
+}
+
 
 /* Названия разделов справа, три фотографии слева. */
 .index {margin-top:var(--rhythm)}
-.directory {display:grid;grid-template-columns:48.2% 46.4%;justify-content:space-between;align-items:center;margin-top:clamp(3rem,6.8vw,8.5rem)}
+.directory {align-items:center;margin-top:clamp(3rem,6.8vw,8.5rem)}
 .triptych {position:relative;width:100%;aspect-ratio:1.15;isolation:isolate;pointer-events:none}
 .triptych>div {position:absolute;overflow:hidden;background:var(--paper);transition-property:top,left,width,height;transition-duration:.76s;transition-timing-function:cubic-bezier(.22,.74,.18,1)}
 .triptych>div:nth-child(2){transition-duration:.83s}
@@ -38,27 +69,14 @@
 .triptych img {position:absolute;inset:0;opacity:0;transition:opacity .32s ease;transform:scale(1.015)}
 .triptych img.front {z-index:1;opacity:1;transform:none;transition:opacity .43s ease,transform .85s var(--speed)}
 .sections {position:relative;border-bottom:1px solid #211e1b40}
-.sections a {display:grid;grid-template-columns:10% 1fr;position:relative;align-items:center;line-height:1;width:100%;border-top:1px solid #211e1b40;padding:2.08% 0;color:var(--section-ink,#75746e);transition:color .18s ease}
+.sections a {display:grid;grid-template-columns:10% 1fr;position:relative;align-items:center;line-height:1;width:100%;border-top:1px solid #211e1b40;padding:2.08% 0;color:#77736f;transition:color .25s}
 .ordinal {align-self:start;margin-top:19%;font-size:clamp(.74rem,.99vw,1.12rem);line-height:1;letter-spacing:-.03em}
-.sections .name {width:62.4%;color:var(--section-ink,#85847d);transition:color .18s ease}
-/* Верхний разделитель темнеет вместе с названием, не меняя высоту строки. */
-.sections a::before {
-  content:"";position:absolute;inset:-1px 0 auto;height:2px;pointer-events:none;
-  background:#1f1f1d;opacity:var(--line-strength,0);transition:opacity .18s ease
-}
-.sections a:active,
-.sections a.is-preview:focus-visible,
-.sections:not(:has(a:hover)) a:focus-visible {
-  --section-ink:#1f1f1d;--line-strength:1
-}
+.sections .name {width:62.4%;color:inherit}
+.sections a.is-preview,.sections a:focus-visible,.sections a:active {color:#121110}
 @media (hover:hover) {
-  .sections a.is-preview:hover,
-  .sections:not(:has(a:focus-visible)) a:hover {
-    --section-ink:#1f1f1d;--line-strength:1
-  }
+  .sections a:hover {color:#121110}
+  .sections:has(a:hover) a:not(:hover) {color:#77736f}
 }
-html[data-keys] .sections a:focus-visible .name {opacity:1}
-.sections a:focus-visible .ordinal {text-decoration:underline;text-underline-offset:.22em}
 .go {display:inline-flex;justify-content:center;align-items:center;text-align:center;color:var(--paper);background:var(--ink);min-height:44px;padding:.7em 1.3em;font-size:clamp(1rem,1.25vw,1.35rem);transition:background .28s}
 
 /* Пространство */
@@ -133,7 +151,8 @@ html[data-keys] .sections a:focus-visible .name {opacity:1}
   .detail-copy {padding:1.9rem 1.5rem 2.35rem;gap:1.2rem}
 }
 @media (min-width:570px) and (max-width:760px) {
-  .directory {grid-template-columns:47% 47.5%;gap:0}
+  .house-intro,.directory {grid-template-columns:47% 47.5%;gap:0}
+  .facade-photo {aspect-ratio:1}
   .sections a {grid-template-columns:16% 1fr;padding-block:2.5%}
   .sections .name {width:80%}
   .ordinal {font-size:.73rem}

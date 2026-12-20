@@ -1,4 +1,3 @@
-@import url("./forms.css");
 /* Проект 56. Масштаб исходного макета — 1440 × 7949. */
 :root {
   --paper:#FFFFFF;
@@ -22,7 +21,8 @@ button {text-align:inherit}
 :focus {outline:none}
 :where(a,button,input,select,[tabindex]) {-webkit-tap-highlight-color:transparent}
 html[data-keys] :is(button,a,select):focus-visible {text-decoration:underline;text-underline-offset:.22em}
-html[data-keys] :is(button,a):focus-visible :is(svg,img) {opacity:.72}
+html[data-keys] :is(button,a):focus-visible :is(svg,img),
+html[data-keys] input:focus-visible {opacity:.72}
 html[data-keys] label:has(input:focus-visible) {text-decoration:underline;text-underline-offset:.22em}
 a {color:inherit;text-decoration:none}
 img,svg {display:block}
@@ -78,6 +78,7 @@ footer nav a {width:fit-content;position:relative}
 #quick label {display:block}
 #quick>div {display:flex;align-items:stretch;background:var(--paper);color:var(--ink);margin-top:1.35em}
 #quick input {padding:1.12em 1.55em;flex:1}
+#quick input::placeholder {color:#766d65}
 #quick button {font-size:.92em;padding:.6em 1.2em;transition:color .25s}
 .sign-small {position:absolute;width:31.85%;top:28.2%;left:9.45%}
 .axis {position:absolute;height:100%;left:50%;top:0;width:1px;background:linear-gradient(to bottom,#ffffff32 0 66%,transparent 66% 82%,#ffffff32 82% 100%)}

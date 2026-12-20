@@ -84,7 +84,16 @@ html:has(.inner) {scroll-behavior:auto;scroll-padding:0}
 .modes button:active .black-tag {transform:none}
 
 /* Стрелки и выбор вида движутся вместе с первым кадром. */
+@keyframes gallery-entry {
+  from { transform:translateY(var(--entry-y)) }
+  to { transform:translateY(0) }
+}
 @media(min-width:761px) {
+  .stage.scroll-entry {
+    animation:gallery-entry auto cubic-bezier(.2,0,.5,.375) backwards;
+    animation-timeline:scroll(root);
+    animation-range:var(--entry-range);
+  }
   [data-view=film] .stage > :is(.meter,.modes) {top:calc(50% + var(--nav-h)/2 - var(--lift,0px))}
 }
 .inner footer {margin-top:clamp(84px,11.8vw,230px)}

@@ -1,0 +1,63 @@
+/* Общие состояния элементов управления на всех страницах. */
+:root {--terracotta:#b74321;--alert:#a33417}
+.head-links a,.head-links .home-mark :is(img,svg),.shortcuts a,.under,.teaser h2 a,
+.card-name,.other-events,.meter button,#dismiss,.up,.go,.close {
+  transition:color .22s,background-color .22s,opacity .22s
+}
+.head-links a:not(.home-mark):is(:focus-visible,:active),
+.under:is(:focus-visible,:active),.shortcuts a:is(:focus-visible,:active) {color:var(--terracotta)}
+.head-links .home-mark:is(:focus-visible,:active) :is(img,svg) {opacity:.6}
+footer nav a:is(:focus-visible,:active) {color:var(--terracotta)}
+#quick input,#quick button,:is(#request,#callback) .field input,#request .consent,#request .consent input {
+  transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s
+}
+#quick input {min-width:0;width:0}
+#quick input:focus,#quick button:is(:active,:focus-visible) {background:#e4e4e4}
+:is(#request,#callback) .field input:focus {background:#404040}
+:is(#request,#callback) .field input:focus::placeholder {color:white}
+#request .consent input:focus-visible {outline:1px solid var(--ink);outline-offset:3px}
+#request .send:is(:focus-visible,:active),.pause:is(:focus-visible,:active) {background:var(--ink);color:white}
+#request .field input[aria-invalid=true],#request .consent input[aria-invalid=true] {
+  outline:2px solid var(--terracotta);outline-offset:2px
+}
+#request .consent:has([aria-invalid=true]) {color:var(--alert)}
+#request input,#quick input {scroll-margin-block:calc(var(--nav-h) + 14px) 3.25rem}
+#request .field-error,#quick .field-error {
+  display:block;line-height:1.25;font-size:clamp(.83rem,1vw,1.08rem);color:var(--alert);
+  margin:calc(-.35 * var(--gap)) 0 var(--gap);text-wrap:pretty
+}
+#request .actions .field-error {margin:calc(-.65 * var(--gap)) 0 0}
+#request #notice {position:static;margin-top:1em;line-height:1.3;text-wrap:pretty}
+#quick .field-error {margin:.7em 0 0;color:#ffb599}
+#quick input[aria-invalid=true] {background:#fff1ec;box-shadow:inset 0 0 0 2px var(--terracotta);color:#822811}
+#request .field-error:empty,#quick .field-error:empty,#request #notice:empty {display:none}
+#request-sheet {padding-bottom:clamp(1.75rem,6svh,4.25rem)}
+html[data-keys] :is(a,button):focus-visible {outline:1.5px solid currentColor;outline-offset:3px}
+html[data-keys] :is(#request,#quick,#callback) input:focus-visible {opacity:1}
+html[data-keys] :is(#request,#callback) button:focus-visible {outline-color:var(--ink);text-decoration:none}
+html[data-keys] #quick button:focus-visible {outline-color:var(--paper);text-decoration:none}
+html[data-keys] :is(.reel,.days button):focus-visible {outline:2px solid white;outline-offset:-3px}
+html[data-keys] :is(.print,.thumbs button):focus-visible {outline:2px solid var(--terracotta);outline-offset:-2px}
+.pause {transition:color .25s,background-color .25s}
+.print img {transition:filter .24s}
+@media (hover:hover) {
+  .head-links a:not(.home-mark):hover,.shortcuts a:hover,.under:hover,.other-events:hover,
+  .entry:hover .card-name,.meter button:enabled:hover,#dismiss:hover,.close:hover {color:var(--terracotta)}
+  .head-links a[aria-current=page]:hover {color:#852e16}
+  .head-links .home-mark:hover :is(img,svg),.teaser h2 a:hover {opacity:.6}
+  footer nav a:hover {color:var(--terracotta)}
+  :is(#request,#callback) .field input:hover {background:#404040}
+  :is(#request,#callback) .field input:hover::placeholder {color:white}
+  #request .consent:not(:has([aria-invalid=true])):hover {color:var(--ink)}
+  #request .consent:hover input:not([aria-invalid=true]) {border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  #request .send:hover,.pause:hover {background:var(--ink);color:white}
+  #quick input:not([aria-invalid=true]):hover,#quick button:hover {background:#e4e4e4}
+  .go:hover {background:var(--terracotta);color:white}
+  .thumbs button:not([aria-current=true]):hover {opacity:.83}
+  #photos:not(.dragging) .print:hover img {filter:brightness(.84)}
+  .modes button:hover .black-tag,.switch button:hover .black-tag {color:white;background:#52483f}
+}
+@media(max-width:760px){
+  #quick input,#request .field input {font-size:16px}
+  #request-sheet {padding-top:3.7rem}
+}

@@ -8,9 +8,10 @@
   <meta name="description" content="Дом на Большой Печёрской в Нижнем Новгороде. Матвей Башкиров, история фасада и жизнь «Проекта 56» сегодня.">
   <link rel="icon" href="./media/art/logo-header.svg" type="image/svg+xml">
   <link rel="preload" href="./media/art/01-bashkirov.svg" as="image">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="./history.css">
-  <script defer src="bundles/history.js"></script>
+  <link rel="stylesheet" href="./site.css?v=site-v2-56">
+  <link rel="stylesheet" href="./history.css?v=site-v2-56">
+  <script defer src="bundles/history.js?v=site-v2-56"></script>
+  <link rel="stylesheet" href="assets/css/interactions.css?v=site-v2-56">
 </head>
 <body id="top" data-page="history">
   <a class="skip" href="#story">К истории дома</a>
@@ -167,10 +168,10 @@
         </p>
         <form class="inquiry" id="request" novalidate autocomplete="off">
           <label class="field"><span class="sr">Электронная почта</span>
-            <input id="email" type="email" autocomplete="off" placeholder="Ваша почта" maxlength="160" required aria-describedby="notice">
+            <input id="email" type="email" autocomplete="email" placeholder="Ваша почта" maxlength="160" required aria-describedby="notice">
           </label>
           <label class="field"><span class="sr">Номер телефона</span>
-            <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 999 999-99-99" maxlength="24" required aria-describedby="notice">
+            <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 999-99-99" maxlength="24" required aria-describedby="notice">
           </label>
           <div class="actions">
             <label class="consent"><input id="consent" type="checkbox" required aria-describedby="notice"><span>Соглашаюсь на обработку персональных данных</span></label>
@@ -212,7 +213,7 @@
         <p class="tagline">Дом, в котором<br>происходит жизнь</p>
         <form id="quick" autocomplete="off">
           <label for="quickmail">Давайте обсудим ваше событие!</label>
-          <div><input id="quickmail" type="email" required autocomplete="off" maxlength="160" placeholder="Ваша почта">
+          <div><input id="quickmail" type="email" required autocomplete="email" maxlength="160" placeholder="Ваша почта">
             <button type="submit">Продолжить</button>
           </div>
         </form>

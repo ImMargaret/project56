@@ -65,7 +65,7 @@
 .entry:nth-child(8n+7) .picture{aspect-ratio:2/3}
 .entry:nth-child(8n){grid-column:7/-1}
 .entry:nth-child(8n) .picture{aspect-ratio:1535/1025}
-.entry:last-child:nth-child(odd){grid-column:5/10;margin:0}
+.entry:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:40.73%;margin:0}
 .entry:last-child:nth-child(odd) .picture{aspect-ratio:4/4.85}
 #program[data-layout=list] {display:block;border-bottom:1px solid #211e1b45}
 #program[data-layout=list] .entry {display:grid;align-items:center;margin:0;width:100%;grid-template-columns:8% 1fr;column-gap:3.5%;border-top:1px solid #211e1b45;padding:1.6% 0}
@@ -75,9 +75,9 @@
   [data-layout=list] .event-caption {flex-direction:column;align-items:flex-start}
   [data-layout=list] .event-caption .tags {margin-left:0}
 }
-.announcements {display:flex;align-items:center;justify-content:space-between;gap:1em;margin-top:clamp(72px,10vw,190px)}
+.announcements {display:flex;flex-direction:column;align-items:center;text-align:center;gap:.32em;margin-top:clamp(32px,3.6vw,70px)}
 .announcements div,#outgoing {display:flex;align-items:center;gap:clamp(21px,2.7vw,55px)}
-.announcements p {font-size:clamp(20px,1.96vw,40px);letter-spacing:-.035em}
+.announcements p {font-size:var(--caption);line-height:1.3;text-wrap:balance}
 .poster footer {margin-top:clamp(65px,8vw,165px)}
 @media(hover:hover) {
   .entry:hover img,.feature .picture:hover img{transform:scale(1.04)}
@@ -134,7 +134,7 @@
   .feature{margin-top:clamp(14px,4vw,36px);display:block}
   .feature .picture {aspect-ratio:1.04}
   .teaser{padding:0;margin-top:14px;gap:clamp(28px,7.3vw,42px)}
-  .teaser h2 {width:75%;margin-left:7.6%}
+  .teaser h2 {width:75%}
   .abstract {width:85%;max-width:39ch;font-size:clamp(14px,3.8vw,17px)}
   .abstract p{margin:.92em 0 .45em}
   .abstract time{font-size:1em}
@@ -156,9 +156,6 @@
   #program[data-layout=grid] .entry:nth-child(6){width:82%}
   #program[data-layout=grid] .entry:last-child{justify-self:center}
   #program[data-layout=list] .entry{grid-template-columns:17% minmax(0,1fr);padding:16px 0;gap:7px 4.5%}
-  .announcements{display:block}
-  .announcements div{justify-content:flex-end;margin-top:1em}
-  .announcements p{font-size:clamp(21px,5.6vw,32px)}
   .poster #viewer {--edge:5.15%;--dock:calc(54px + env(safe-area-inset-top));--safe:env(safe-area-inset-bottom);--rail:calc(min(8.7vw,48px) + 24px + var(--safe))}
   .poster #dismiss {top:env(safe-area-inset-top);right:var(--edge);font-size:14px;height:54px;gap:10px}
   .poster #viewer .meter{top:env(safe-area-inset-top);bottom:auto;left:calc(var(--edge) - 9px);right:auto;transform:none;width:auto;height:54px;display:flex;gap:3px}

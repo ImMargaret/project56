@@ -1,4 +1,6 @@
-/* Проект 56 · Общий код обеих страниц. Используется на Главной и в Истории. */
+import { contact56 } from "./assets/js/contact.js";
+
+/* Проект 56 · Общий код обеих страниц. Обычные скрипты работают и через file://. */
 export const project56 = (() => {
   'use strict';
   document.addEventListener('keydown',e=>{
@@ -14,8 +16,6 @@ export const project56 = (() => {
   const photo=id=>resource('full',id);
   const head=one('#head');
   const home=document.body.dataset.page==='home';
-  // Укажите новый HTML-файл в pages, когда раздел получит свою страницу.
-  // До этого кнопки в фотоменю только выбирают композицию.
   const pages={history:'./history.html', gallery:'./gallery.html', location:'./location.html', events:'./afisha.html', booking:'./booking.html'};
   const panels=['location','events'];
   function pathFor(key) {
@@ -55,38 +55,7 @@ export const project56 = (() => {
     if(location.hash)clearHash();
   }));
 
-  // Учебный сценарий: только локальная проверка. Никаких запросов к серверу.
-  const form=one('#request'),mail=one('#email'),tel=one('#phone'),agree=one('#consent'),notice=one('#notice');
-  function toForm(hasAddress){
-    const target=hasAddress?tel:mail;
-    target.focus({preventScroll:true});
-    const area=one('#contact'),bounds=form.getBoundingClientRect();
-    const pos=window.scrollY+Math.max(area.getBoundingClientRect().top-head.offsetHeight-12,bounds.bottom-innerHeight+110);
-    window.scrollTo({top:pos,behavior:motion.matches?'instant':'smooth'});
-  }
-  function clean(){
-    notice.textContent='';notice.classList.remove('ok');
-    [mail,tel,agree].forEach(field=>field.removeAttribute('aria-invalid'));
-  }
-  function error(field,msg){
-    field.setAttribute('aria-invalid','true');notice.textContent=msg;field.focus();
-  }
-  form.addEventListener('input',clean);
-  form.addEventListener('submit',e=>{
-    e.preventDefault();clean();mail.value=mail.value.trim();
-    if(!mail.validity.valid||!/^.+@[^@\s]+\.[^@\s]+$/.test(mail.value))
-      return error(mail,'Укажите почту в формате name@example.ru.');
-    const phone=tel.value.trim(),digits=phone.replace(/\D/g,'');
-    if(!/^\+?[\d\s()–-]+$/.test(phone)||digits.length<10||digits.length>15||(/^\+7/.test(phone)&&digits.length!==11))
-      return error(tel,'Проверьте номер телефона. Например, +7 999 123-45-67.');
-    if(!agree.checked)return error(agree,'Подтвердите согласие на обработку данных.');
-    notice.classList.add('ok');
-    notice.textContent='Демоверсия. Данные не отправлены и не сохранены.';
-    notice.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
-  });
-  one('#quick').addEventListener('submit',e=>{
-    e.preventDefault();clean();mail.value=one('#quickmail').value.trim();toForm(true);
-  });
+  const {toForm}=contact56;
 
   all('a[data-book]').forEach(a=>a.addEventListener('click',e=>{
     if(!primary(e) || a.getAttribute('href')!=='#contact')return;
