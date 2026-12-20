@@ -1,0 +1,200 @@
+/* Проект 56. Масштаб исходного макета — 1440 × 7949. */
+:root {
+  --paper:#FFFFFF;
+  --ink:#211e1b;
+  --soft:#6c635b;
+  --error:var(--ink);
+  --edge:7.08%;
+  --rhythm:clamp(6.75rem,16.3vw,19rem);
+  --nav-h:clamp(3.75rem,4.87vw,5.25rem);
+  --speed:cubic-bezier(.22,.74,.15,1);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:var(--nav-h);background:var(--paper);-webkit-text-size-adjust:100%}
+body {margin:0;background:var(--paper);color:var(--ink);font:400 clamp(1rem,1.25vw,1.4rem)/1.22 'Anonymous Pro',monospace;overflow-x:clip}
+main {overflow:clip}
+::selection {background:#211e1b;color:#fff}
+button,input {color:inherit;font:inherit;border:0;border-radius:0;-webkit-appearance:none;appearance:none;background:none;min-width:0;margin:0;padding:0}
+button,a {cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button {text-align:inherit}
+/* Клавиатурный фокус различим без прямоугольной обводки. */
+:focus {outline:none}
+:where(a,button,input,select,[tabindex]) {-webkit-tap-highlight-color:transparent}
+html[data-keys] :is(button,a,select):focus-visible {text-decoration:underline;text-underline-offset:.22em}
+html[data-keys] :is(button,a):focus-visible :is(svg,img),
+html[data-keys] input:focus-visible {opacity:.72}
+html[data-keys] label:has(input:focus-visible) {text-decoration:underline;text-underline-offset:.22em}
+a {color:inherit;text-decoration:none}
+img,svg {display:block}
+img {width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+figure,p,h1,h2 {font:inherit;margin:0}
+.sr,.skip:not(:focus) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.skip:focus {position:fixed;z-index:60;left:1em;top:1em;padding:1em;background:var(--paper)}
+.block {width:100%;max-width:2020px;margin-inline:auto;position:relative}
+.frame {margin-inline:var(--edge)}
+.art {width:100%;height:auto;overflow:visible}
+.lettering {color:#21201f}
+.lettering .small {display:none}
+
+/* Шапка остаётся прозрачной над снимками. */
+#head {position:fixed;z-index:20;inset:0 0 auto;transition:transform .55s var(--speed);background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(19px);backdrop-filter:blur(19px)}
+#head.hidden:not(:has(:focus-visible)) {transform:translateY(-104%)}
+.head-links {display:grid;grid-template-columns:repeat(3,1fr) 1.4fr repeat(3,1fr);margin:auto;height:var(--nav-h);align-items:center;width:100%;padding-inline:var(--edge);max-width:2020px;font-size:clamp(.93rem,1.08vw,1.18rem)}
+.head-links a {justify-self:start;display:grid;align-items:center;position:relative;min-height:44px}
+.head-links a:nth-child(4) {grid-column:5}
+.head-links a:nth-child(n+4) {justify-self:end}
+.inner .head-links a {line-height:1}
+.head-links a[aria-current="page"] {color:#b74321;text-decoration:none}
+html[data-top-return] {scroll-behavior:auto}
+
+.contact-area {position:relative;--control:clamp(56px,4.36vw,77px);--gap:clamp(.8rem,1.05vw,1.38rem)}
+.contact-text {margin:clamp(2rem,3.8vw,5rem) 0 clamp(2.6rem,4.6vw,6rem)}
+.contact-text span:nth-child(2) {margin-left:7ch}
+.contact-text span:nth-child(3) {margin-left:15ch}
+.inquiry {width:41.5%;min-width:430px;position:relative}
+.field {display:block;margin-bottom:var(--gap)}
+.field input {width:100%;display:block;background:var(--ink);color:#fffaf1;height:var(--control);padding:0 1.55em;line-height:1.15;transition:background .25s}
+.field input::placeholder {color:#d5cfc7;opacity:1}
+.actions {display:grid;grid-template-columns:100%;gap:var(--gap)}
+.consent {min-width:0;display:flex;align-items:center;gap:.8em;cursor:pointer;color:#584f49;font-size:clamp(.85rem,.97vw,1.13rem);line-height:1.18;min-height:1.9em;width:fit-content}
+.consent input {width:1.28em;height:1.28em;border:1px solid #655c54;cursor:pointer;flex:none;display:grid;place-items:center;transition:background .2s}
+.consent input:checked {background:var(--ink);border-color:var(--ink)}
+.consent input:checked::before {content:"";width:.29em;height:.6em;border:solid var(--paper);border-width:0 1.5px 1.5px 0;transform:translateY(-.06em) rotate(45deg)}
+.consent span {text-wrap:balance}
+.send {width:100%;height:var(--control);border:1px solid var(--ink);transition:color .3s,background .3s;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+#notice {position:absolute;top:calc(100% + 1rem);left:0;right:0;color:var(--error);font-size:clamp(.94rem,1.15vw,1.25rem)}
+#notice.ok {color:var(--ink)}
+/* Нижняя половина круга из макета */
+footer {background:var(--paper);margin:clamp(7.5rem,11.8vw,15rem) auto 0;max-width:2020px}
+.half {position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:2;background:#212121;color:#f9f6f1;border-radius:0 0 50% 50%/0 0 100% 100%;padding-top:3.3%}
+.foot-left {padding-left:14.16%;display:flex;align-items:flex-start;gap:12%}
+.footlinks,.socials {display:grid;grid-auto-rows:max-content;gap:.62em 1.5em}
+.footlinks {grid-template-columns:repeat(2,auto)}
+footer nav p {grid-column:1/-1;color:#bdb9b5;font-size:.92em;line-height:1.35}
+footer nav a {width:fit-content;position:relative}
+.foot-right {padding-left:6.11%}
+.tagline {font-size:clamp(1.3rem,1.67vw,2.1rem);text-transform:uppercase;line-height:.98}
+#quick {width:73%;max-width:710px;margin-top:1.95em}
+#quick label {display:block}
+#quick>div {display:flex;align-items:stretch;background:var(--paper);color:var(--ink);margin-top:1.35em}
+#quick input {padding:1.12em 1.55em;flex:1}
+#quick input::placeholder {color:#766d65}
+#quick button {font-size:.92em;padding:.6em 1.2em;transition:color .25s}
+.sign-small {position:absolute;width:31.85%;top:28.2%;left:9.45%}
+.axis {position:absolute;height:100%;left:50%;top:0;width:1px;background:linear-gradient(to bottom,#ffffff32 0 66%,transparent 66% 82%,#ffffff32 82% 100%)}
+.up {width:64px;height:76px;position:absolute;top:74%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.up svg {transition:transform .4s var(--speed)}
+.up:hover svg {transform:translateY(-8px)}
+
+/* Окна фотографий и разделов */
+dialog {margin:auto;padding:0;border:0;background:var(--paper);color:var(--ink);max-height:92svh;width:min(62rem,91vw);max-width:100%;overscroll-behavior:contain}
+dialog::backdrop {background:#161310b0;backdrop-filter:blur(8px)}
+dialog[open] {animation:open .42s var(--speed) both}
+@keyframes open {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html:has(dialog[open]) {overflow:hidden}
+.close {display:grid;place-items:center;width:50px;height:50px;position:absolute;z-index:2;top:.9rem;right:.9rem}
+.close::before,.close::after {content:"";position:absolute;height:1.5px;width:26px;background:currentColor;transform:rotate(45deg);transition:transform .3s var(--speed)}
+.close::after {transform:rotate(-45deg)}
+.close:hover::before {transform:rotate(135deg)}
+.close:hover::after {transform:rotate(45deg)}
+.detail-body {display:grid;grid-template-columns:48% 52%;min-height:min(65svh,32rem)}
+#info-photo {position:relative;min-height:100%;height:0}
+.detail-copy {display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1.6rem;padding:5.25rem 10% 4rem}
+.other-events {border-bottom:1px solid currentColor;font-size:.95em;padding-bottom:2px}
+.detail-copy h2 {text-transform:uppercase;line-height:1.03;font-size:clamp(1.65rem,2.5vw,2.7rem)}
+.detail-copy p {line-height:1.36;white-space:pre-line}
+
+
+@media(max-width:1050px) {
+  :root {--edge:5.6%}
+  .head-links {grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr}
+  .inquiry {min-width:390px}
+  .foot-left {gap:8%}
+  .footlinks,.socials {gap:.55em 1em}
+  .half {aspect-ratio:1.84}
+  .sign-small {top:34%;left:9.45%;width:31.85%}
+  #quick {width:81%}
+  #quick input {padding-inline:1.05em}
+  #quick button {padding-inline:.8em}
+  .head-links {font-size:.87rem}
+}
+
+@media(min-width:761px) and (max-width:900px) {
+  .foot-left {padding-left:10%;gap:6%}
+  .sign-small {top:36%;left:9.45%;width:31.85%}
+  #quick {width:76%;margin-top:1em}
+  #quick>div {margin-top:1em}
+  .footlinks,.socials {font-size:.93rem}
+  #quick input {padding-left:.95em;padding-right:0}
+  .tagline {font-size:1.16rem}
+}
+
+@media(max-width:760px) {
+  :root {--edge:5.15%;--nav-h:clamp(48px,13vw,56px);--rhythm:7.5rem}
+  body {font-size:1rem}
+  .head-links {display:flex;justify-content:space-between;align-items:center;gap:0;padding:0 3.75%;font-size:clamp(.67rem,3.02vw,.87rem)}
+  .head-links a {justify-content:center}
+  .head-links a:nth-child(3){min-width:1.85em}
+  .inquiry {width:100%;min-width:0}
+  .field input {padding-inline:1.35em}
+  .consent {font-size:clamp(.75rem,3.1vw,.89rem);gap:.65em;min-height:2.25em}
+  footer {margin-top:5rem}
+  .half {padding:2.3rem var(--edge) 0;aspect-ratio:auto;display:flex;flex-direction:column;border-radius:0 0 50% 50%/0 0 40vw 40vw;min-height:0;padding-bottom:calc(40vw + 1.7rem)}
+  .foot-left {padding:0;justify-content:space-between;gap:1em}
+  .footlinks,.socials {gap:.1rem 1.5rem}
+  footer nav p {margin-bottom:.55em}
+  footer nav a {min-height:32px;display:grid;align-items:center}
+  .foot-right {padding:0;width:100%;margin-top:2.1rem}
+  .tagline {font-size:1.3rem}
+  #quick {margin-top:1.25rem;width:100%}
+  #quick>div {margin-top:.95rem}
+  #quick input {padding:1.1em 1.2em}
+  .sign-small {position:absolute;display:block;bottom:5.25vw;top:auto;left:9.45%;width:34%}
+  .axis {left:50%;top:auto;bottom:0;height:41vw;background:linear-gradient(#ffffff45 0 28%,transparent 28% 80%,#ffffff45 80%)}
+  .up {top:54%;height:54px}
+  .up svg {height:37px}
+  .detail-body {display:flex;flex-direction:column}
+  #info-photo {width:100%;height:32svh;min-height:0}
+  #details .close {background:var(--paper);width:40px;height:40px}
+  .detail-copy {padding:1.9rem 1.5rem 2.35rem;gap:1.2rem}
+}
+
+@media(max-width:400px) {
+  .footlinks,.socials {gap:.15em 1.05em;font-size:.94rem}
+}
+
+@media(max-width:360px) {
+  .head-links {padding-inline:3%}
+  .consent {max-width:100%}
+  .footlinks,.socials {font-size:.88rem}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important}
+}
+ 
+@font-face {font-family:"Anonymous Pro";src:url(../fonts/anonymous.woff) format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face {font-family:"Attack Type";src:url(../fonts/AttackTypeCyrillicFix-Regular.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
+@font-face {font-family:Antarctic;src:url(../fonts/Antarctic.otf) format("opentype");font-style:normal;font-weight:400;font-display:swap}
+
+/* На внутренних страницах знак занимает свободную центральную колонку. */
+.inner .head-links .home-mark {grid-column:4;justify-self:center;color:#141310;justify-content:center;min-width:44px}
+.inner .home-mark svg {width:clamp(38px,3.45vw,59px)}
+
+@media(max-width:760px) {
+  .inner .head-links {font-size:clamp(10px,2.85vw,.87rem);padding-inline:3.25%}
+  .inner .head-links .home-mark {min-width:0}
+  .inner .home-mark svg {width:clamp(25px,7.6vw,40px)}
+}
+@media(max-width:355px) {
+  .inner .head-links {font-size:9.6px;padding-inline:2.6%}
+}
+#request-sheet {width:min(92vw,38rem);padding:4.5rem clamp(1.25rem,5vw,4rem) 5.6rem}
+#request-sheet .inquiry {width:100%;min-width:0}
+#request-sheet h2 {font:400 clamp(1.65rem,4vw,2.65rem)/1.05 'Anonymous Pro',monospace;text-wrap:balance;margin:0 0 1em}
+
+.go {display:inline-flex;justify-content:center;align-items:center;text-align:center;color:var(--paper);background:var(--ink);min-height:44px;padding:.7em 1.3em;font-size:clamp(1rem,1.25vw,1.35rem);transition:background .28s}
+@media(max-width:760px) {
+  .go {min-height:46px}
+}

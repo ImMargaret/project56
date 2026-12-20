@@ -1,0 +1,241 @@
+/* Сетка, плашки и типографика «Проекта 56». */
+.booking {
+  --caption:clamp(13px,1vw,18px);
+  --micro:clamp(12px,.925vw,16px);
+  --fine:#dedddb;
+  --column:clamp(25px,3.8vw,78px);
+}
+[hidden] {display:none!important}
+.book-cover {margin-top:clamp(calc(var(--nav-h) + 32px),9.35vw,184px);display:grid;grid-template-columns:82% 1fr;align-items:end}
+.book-cover h1 img {height:auto;object-fit:contain}
+.book-cover h1 .noun {width:31.75%;margin:1% 0 0 54%}
+.event-shots {width:94%;aspect-ratio:1;position:relative;justify-self:end}
+.event-shots span {width:50%;aspect-ratio:1;position:absolute;overflow:hidden}
+.event-shots span:first-child {top:0;right:0}
+.event-shots span+span {left:0;bottom:0}
+.event-shots img,.hall-photo img {transition:transform 1.1s var(--speed)}
+.event-shots span:first-child img {object-position:30% 53%}
+.event-shots span+span img {object-position:55% 83%}
+.preferences {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--column);margin:clamp(48px,5.55vw,110px) 0 clamp(34px,3.8vw,76px)}
+.choice,.month-jump {display:block;position:relative;min-width:0}
+.choice {border-bottom:1px solid;--base:clamp(44px,3.25vw,62px)}
+.choice>span {font-size:var(--micro);text-transform:uppercase;line-height:1.2;display:block;color:var(--soft)}
+.booking select,.specific input {display:block;appearance:none;-webkit-appearance:none;font:inherit;border:0;border-radius:0;color:inherit;background:transparent;margin:0;width:100%;min-width:0;padding:0 1.4em 0 0;height:var(--base,44px);cursor:pointer;text-overflow:ellipsis}
+.booking select {line-height:1.15}
+.booking option {background:#fff;color:var(--ink);font:inherit}
+.booking .down,.arrow {fill:none;stroke:currentColor;stroke-width:1.45;transition:transform .32s var(--speed);flex-shrink:0;pointer-events:none}
+.down {width:1em;height:1.35em}
+.choice .down,.month-jump .down {position:absolute;bottom:calc((var(--base,44px) - 1.35em) / 2);right:0}
+.arrow {width:clamp(29px,2.25vw,42px)}
+/* Календари */
+#calendar {display:grid;grid-template-columns:calc((100% - var(--column)*3)/4) minmax(0,1fr);column-gap:var(--column);align-items:start;scroll-margin-top:16px;outline:none}
+.side {grid-column:1;grid-row:1;min-width:0}
+.month-jump {font-size:clamp(17px,1.4vw,26px);--base:clamp(44px,3.7vw,68px)}
+#mini {margin-top:clamp(16px,1.32vw,26px);font-size:var(--caption)}
+.days,.weekdays,.week-hours {display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.days button,.week-hours button,.weekly button {transition:background .22s,color .22s;position:relative;min-width:0}
+#mini :is(.days>*,.weekdays>*) {display:grid;place-items:center;min-height:clamp(29px,2.5vw,47px)}
+#mini .weekdays {font-size:var(--micro);text-transform:uppercase;color:var(--soft)}
+.outside,.blocked {color:#b5b4b1}
+.in-week {box-shadow:inset 0 -1px var(--ink)}
+.picked,.week-hours button[aria-pressed=true],.hours button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.hall-shot {margin-top:clamp(28px,2.75vw,55px)}
+#book-hall {width:100%;margin-top:clamp(12px,1.3vw,24px);min-height:clamp(48px,3.9vw,66px);padding-inline:.5em;line-height:1.1}
+#book-hall:active {background:#100f0e}
+.hall-photo {aspect-ratio:1.56;overflow:hidden;background:var(--ink)}
+.hall-shot figcaption {display:flex;align-items:center;justify-content:space-between;font-size:var(--caption);line-height:1.18;gap:4px;padding-top:4px}
+.direction {display:flex;align-items:center;gap:clamp(5px,.9vw,16px);flex:none}
+.direction button {display:grid;place-items:center;width:clamp(44px,3.15vw,56px);height:44px}
+.direction button:disabled {color:#c8c4c0;cursor:default}
+.prev {transform:rotate(180deg)}
+#room-name {text-wrap:balance}
+.hall-shot .direction {gap:0;margin-right:0}
+.hall-shot .direction .arrow {width:25px;stroke-width:1.6}
+.planner {grid-column:2;grid-row:1;min-width:0}
+.tools {display:flex;min-height:clamp(50px,4.7vw,92px);align-items:center;gap:clamp(16px,2.5vw,50px);padding-bottom:clamp(12px,1.1vw,22px)}
+.month-name {position:relative;display:flex;align-items:center;gap:.8em;margin-right:auto;font-size:clamp(15px,1.32vw,24px);min-width:0}
+#lettering {height:clamp(36px,3.7vw,69px);aspect-ratio:var(--proportions);min-width:0;max-width:24vw}
+#lettering svg {width:100%;height:100%;display:none}
+.month-name select {position:absolute;inset:0;opacity:0;height:100%;min-height:44px}
+html[data-keys] .month-name:has(select:focus-visible) #year {text-decoration:underline;text-underline-offset:.2em}
+.month-name .down {margin-left:-.3em;width:.8em}
+.switch {display:flex;align-items:center;gap:clamp(7px,.8vw,16px);font-size:clamp(14px,1.08vw,19px)}
+.switch button {display:grid;place-items:center;min-height:44px}
+.black-tag {display:flex;align-items:center;justify-content:center;line-height:1;gap:.6em;min-width:6.7em;height:2em;padding:0 .88em;background:var(--ink);color:#d4d1cd;transition:transform .36s var(--speed),color .25s}
+.black-tag svg {width:.86em;height:auto}
+.switch [aria-pressed=true] span {color:white}
+.switch [aria-pressed=true] span::after {content:"";width:.36em;aspect-ratio:1;border-radius:50%;background:currentColor}
+#dates .weekdays {border-block:1px solid var(--ink);min-height:clamp(38px,3vw,60px);font-size:var(--micro);text-transform:uppercase}
+#dates .weekdays>* {display:flex;align-items:center;padding-left:var(--inset)}
+#dates {--inset:clamp(10px,1vw,21px)}
+#dates .days,.week-hours {border-left:1px solid var(--fine)}
+#dates .days>*,.week-hours>* {border-right:1px solid var(--fine);border-bottom:1px solid var(--fine)}
+#dates .days>* {display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:var(--inset);font-size:clamp(23px,2.05vw,39px);line-height:1;letter-spacing:-.055em;min-height:clamp(77px,6.75vw,132px)}
+#dates .days svg {position:absolute;top:var(--inset);right:var(--inset);height:.52em;width:.52em;fill:none;stroke:currentColor;stroke-width:1.65;transition:transform .36s var(--speed)}
+#dates small {display:block;font:400 clamp(11.5px,.88vw,16px)/1.07 "Anonymous Pro",monospace;letter-spacing:0}
+#dates .weekly>* {padding-block:10px;display:grid;gap:5px;text-align:left;text-transform:uppercase}
+#dates .weekly b {font-weight:400;font-size:1.65em}
+.week-hours>* {height:clamp(38px,3.08vw,60px);display:grid;place-items:center;font-size:clamp(14px,1.18vw,21px)}
+.booking footer {margin-top:clamp(80px,9vw,175px)}
+@media(hover:hover) {
+  #book-hall:hover {background:#383531}
+  .event-shots span:hover img,.hall-photo:hover img {transform:scale(1.055)}
+  .choice:hover .down,.month-jump:hover .down,.month-name:hover .down {transform:translateY(3px)}
+  .direction button:not(:disabled):hover .arrow,.send:hover .arrow {transform:translateX(4px)}
+  .switch button:hover .black-tag {transform:translateY(-2px)}
+  #back:hover .arrow {transform:translateX(-4px)}
+  #dates .days button:hover svg {transform:translate(2px,-2px)}
+}
+/* Диалог бронирования */
+#reservation {width:min(980px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;--space:clamp(30px,3.6vw,54px);--control:clamp(49px,3.9vw,60px);--gap:13px;font-size:clamp(16px,1.22vw,18px)}
+.spread {position:relative;display:grid;grid-template-columns:37% minmax(0,1fr);column-gap:7%;min-height:535px;padding:calc(var(--space) + 20px) var(--space) var(--space);align-items:center}
+.summary {min-width:0}
+.room-view {width:100%;aspect-ratio:1.48;overflow:hidden}
+.room-view img {object-position:50% 54%}
+.ticket {color:var(--ink);padding-top:25px;font-size:.88em}
+.ticket dt {color:var(--soft)}
+.ticket dl {margin:24px 0 0}
+.ticket dl div {display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:.7em}
+.dialog-body {min-width:0}
+#back,#reservation .close {width:46px;height:46px;position:absolute;top:10px;display:grid;place-items:center;z-index:2;color:var(--ink)}
+#back {left:calc(var(--space) - 8px)}
+#reservation .close {right:calc(var(--space) - 10px)}
+#back .arrow {width:31px}
+#reservation .close::before,#reservation .close::after {width:24px}
+.date-choice {font-size:1.1em;--base:44px;border-bottom:1px solid currentColor}
+#day-line {font-size:1.19em;line-height:1.25}
+#interval {margin-top:9px}
+.ticket dd {margin:0;text-align:right}
+.prompt {margin:0 0 30px;outline:none;font-size:clamp(23px,2.23vw,32px);line-height:1.03;letter-spacing:-.036em}
+.hours {display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.hours button {font-size:.95em;display:grid;place-items:center;min-height:48px;border:1px solid var(--fine);transition:color .21s,background .21s}
+.specific {display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:26px}
+.specific input {padding:0;text-align:left}
+.specific input::-webkit-date-and-time-value {text-align:left}
+.feedback {font-size:14px;color:var(--ink);line-height:1.18;min-height:1.2em;margin:11px 0}
+#reservation .send {gap:.8em}
+#complete .send {margin-top:36px}
+#complete p {max-width:38ch;line-height:1.4;text-wrap:pretty}
+@media(min-width:761px) and (max-width:1060px) {
+  .booking {--column:2.55vw}
+  .choice select {font-size:clamp(14.5px,1.7vw,16px);padding-right:1.24em}
+  .tools {gap:12px}
+  .month-name {gap:.56em}
+  .direction {gap:0}
+  .switch {font-size:13px;gap:6px}
+  .switch .black-tag {min-width:6.25em;padding:0 .6em}
+  #dates {--inset:8px}
+  #dates .days svg {height:13px;width:13px}
+  #dates .days>* {min-height:74px}
+  #mini :is(.days>*,.weekdays>*) {min-height:26px}
+  .hall-shot figcaption {font-size:12px}
+  .hall-shot .direction button {width:35px}
+  .hall-shot .direction .arrow {width:21px}
+}
+@media(min-width:761px) and (max-width:865px) {
+  .preferences {column-gap:2vw;grid-template-columns:1fr .87fr 1.12fr 1.01fr}
+  .switch {font-size:12px}
+  .tools .direction {margin-right:0}
+  #mini {font-size:12px}
+  #dates .days small {font-size:11px}
+  #reservation {--space:25px}
+  .spread {column-gap:5%;padding-top:60px}
+}
+@media(max-width:760px) {
+  .book-cover {margin-top:calc(var(--nav-h) + 33px);grid-template-columns:1fr;align-items:start}
+  .book-cover h1 {grid-area:1/1}
+  .book-cover h1 .noun {margin:2.6% 0 0 48%}
+  .event-shots {grid-area:1/1;width:21%;justify-self:start;margin:15% 0 0 8%}
+  .preferences {grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 5vw;margin:42px 0 38px}
+  .choice>span {font-size:clamp(11px,2.94vw,13px)}
+  .choice select {font-size:clamp(15px,3.84vw,17px)}
+  #calendar {display:flex;flex-direction:column;align-items:stretch}
+  .side {order:2}
+  #mini,.side .month-jump {display:none}
+  #book-hall {margin-top:20px}
+  .hall-shot {margin:30px 0 0;display:grid;grid-template-columns:48% 1fr;gap:5vw;align-items:center}
+  .hall-photo {aspect-ratio:1.36}
+  .hall-shot figcaption {flex-direction:column;align-items:start;font-size:clamp(15px,3.96vw,20px);gap:10px}
+  .hall-shot .direction {gap:12px;margin:0 0 0 -7px}
+  .hall-shot .direction .arrow {width:30px}
+  .tools {display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 5px;padding:0 0 8px}
+  .month-name {grid-row:1;grid-column:1;gap:9px;font-size:16px;width:fit-content}
+  #lettering {max-width:46vw;height:clamp(32px,8.35vw,41px)}
+  .tools .direction {grid-area:1/2;gap:3px;margin-right:0}
+  .switch {grid-row:2;grid-column:1/-1;font-size:13px;gap:8px}
+  .black-tag {height:2.08em}
+  #dates {--inset:0}
+  #dates .days>* {padding:0;min-height:clamp(46px,13vw,68px);align-items:center;justify-content:center;position:relative;font-size:clamp(19px,5vw,25px)}
+  #dates .days svg,#dates .days small {display:none}
+  #dates .weekdays>* {justify-content:center}
+  #dates .weekly>* {text-align:center}
+  #dates .weekdays {min-height:33px}
+  #dates .week-hours>* {font-size:clamp(12px,3.48vw,16px);height:44px;letter-spacing:-.045em}
+  #reservation {--space:clamp(18px,5vw,32px);--gap:12px;width:min(94vw,540px);max-height:96vh;max-height:96dvh}
+  .spread {display:block;min-height:0;padding:52px var(--space) 25px}
+  .summary {display:grid;grid-template-columns:28% auto;gap:4.2%;align-items:center}
+  .room-view {aspect-ratio:1}
+  .ticket {min-width:0;padding:0;font-size:14px;line-height:1.2}
+  .ticket dl {margin:6px 0 0;font-size:13px;color:var(--soft)}
+  .ticket dt,.ticket dl div:not(:nth-child(2)) {display:none}
+  .ticket dl div {margin:0}
+  .ticket dd {text-align:left}
+  #back,#reservation .close {top:2px}
+  .dialog-body {padding:26px 0 0}
+  .prompt {font-size:clamp(22px,6.15vw,27px);margin:0 0 20px}
+  #day-line {font-size:1.1em}
+  #interval {margin-top:6px}
+  #reservation .close::before,#reservation .close::after {width:22px}
+  .hours {gap:5px}
+  .hours button {font-size:clamp(14px,3.85vw,17px);min-height:44px}
+  .specific {gap:16px;margin-top:22px}
+  .specific input {width:100%;min-width:0}
+  .feedback {margin:9px 0;font-size:13px}
+  #callback .consent {font-size:13px;line-height:1.2}
+  #callback .field input {padding:0 1em}
+  #complete .send {margin-top:24px}
+}
+@media(min-width:560px) and (max-width:760px) {
+  .tools {display:flex;gap:16px;padding-bottom:15px}
+  #lettering {max-width:30vw}
+  .month-name {font-size:14px}
+  .tools .direction {gap:0}
+  .switch .black-tag {min-width:5.7em;padding-inline:.6em}
+  .switch {font-size:12px}
+}
+@media(max-width:380px) {
+  .preferences {column-gap:3.5vw}
+  .preferences .choice select {font-size:13.5px;padding-right:14px}
+  .choice .down {width:.8em}
+  .month-name {font-size:14px;gap:6px}
+  #lettering {max-width:44vw}
+  .tools .direction {gap:0}
+  .booking .down {width:.78em}
+  .ticket {font-size:12px}
+  .ticket dl {font-size:12px}
+  .hours button {font-size:13.5px}
+  .hours {gap:4px}
+  #reservation {--space:15px}
+  #callback .field input {font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .book-cover .event-shots span,.book-cover h1 .noun {animation:lift-in .74s var(--speed) backwards}
+  .book-cover .event-shots span+span {animation-delay:.105s}
+  @keyframes lift-in {from {opacity:.3;transform:translateY(8px)} to {opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .booking * {transition:none!important;animation:none!important}
+  .event-shots span:hover img,.hall-photo:hover img {transform:none}
+}
+.preferences {scroll-margin-top:25px}
+[data-view=week] .weekly {position:sticky;z-index:3;top:var(--nav-h);background:var(--paper);transition:top .55s var(--speed)}
+#head.hidden:not(:has(:focus-visible)) + main .weekly {top:0}
+.weekly em {font-style:normal;text-transform:lowercase}
+.specific #custom {display:flex;align-items:center;justify-content:flex-start;padding:0}
+.specific #custom:not(:focus):invalid {color:transparent}
+.choice .time-format {position:absolute;bottom:0;height:var(--base);display:none;align-items:center;color:var(--soft);font-size:1em;pointer-events:none}
+#custom:not(:focus):invalid + .time-format {display:flex}
+@media(max-width:390px) {
+  .preferences {column-gap:3.4vw}
+  .preferences .choice select {font-size:clamp(13px,3.75vw,15px);padding-right:14px}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "project56",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт пространства «Проект 56» в доме купца Башкирова",
+  "scripts": {
+    "build": "webpack --mode production",
+    "start": "node tools/serve.js",
+    "test": "node tools/verify.js"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "12.0.2",
+    "webpack": "5.114.1",
+    "webpack-cli": "6.0.1"
+  }
+}

@@ -1,0 +1,208 @@
+/* Сетка повторяет внутренние поля разворотов в исходном макете. */
+.chronicle {
+  --gutter:min(1.39vw,28px);
+  --inset:calc(var(--edge) + var(--gutter));
+  --rest:calc(var(--rhythm) * .68);
+  --gap:clamp(2.5rem,4.7vw,6rem);
+  --tile:min(110px,10.75vw);
+  --step:min(9vw,180px);
+  padding-top:clamp(calc(var(--nav-h) + 38px),9.52vw,193px);
+}
+.grid {
+  margin-inline:var(--inset);
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--gutter);
+  align-items:start;
+}
+.chronicle img {height:auto}
+.heading img {object-fit:contain}
+/* Фиксируем отношение сторон: при округлении ширины srcset на 1 px
+   следующие главы остаются на месте во время загрузки. */
+#then img {aspect-ratio:1255/545}
+#merchant img {aspect-ratio:1240/410}
+#dates img {aspect-ratio:1270/336}
+#nineties img {aspect-ratio:911/367}
+#today img {aspect-ratio:1274/371}
+.books {aspect-ratio:632/960}
+.evening-photo {aspect-ratio:1}
+.portrait img {aspect-ratio:937/1280}
+.society img {aspect-ratio:926/1184}
+.house img {aspect-ratio:1280/780}
+.cafe img {aspect-ratio:1535/1025}
+.mirror img {aspect-ratio:4/5}
+.lead {font-size:clamp(1rem,1.25vw,1.375rem);line-height:1.28}
+.lead span {display:block;text-wrap:balance}
+.stair {width:max-content;max-width:calc(100% - var(--inset)*2);margin:var(--gap) var(--inset) 0 auto}
+.stair span:first-child {margin-left:calc(2 * var(--step))}
+.stair span:nth-child(2) {margin-left:var(--step)}
+.copy {font-size:clamp(14px,1.07vw,18px);line-height:1.42;text-wrap:pretty;max-width:56ch}
+.copy p + p {margin-top:1em}
+.chronicle figcaption {
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;
+  font-size:clamp(14px,1.06vw,18px);line-height:1.25;
+  gap:.52em .7em;margin-top:clamp(10px,1vw,16px);
+}
+.chronicle figcaption > span:first-child {text-wrap:balance}
+.chronicle figcaption .tags {justify-self:end;margin-left:0}
+.illustration {width:100%}
+.archive .illustration,.house .illustration {--magnification:1.024}
+.chronicle .detail img,.chronicle .books img,.chronicle .evening-photo img {height:100%}
+.chronicle figure {break-inside:avoid}
+.chronicle figure img {object-fit:contain}
+
+/* Башкиров. Только детали внутри заставки привязаны к буквам. */
+.cover,.restoration {position:relative}
+.cover {width:87.153%;margin-left:6.389%;--start:min(17.43%,calc(61.5% - 2*var(--tile)));--end:2.55%}
+.detail {position:absolute;display:block;width:var(--tile);aspect-ratio:1}
+.d1 {top:var(--start);right:var(--end)}
+.d2 {top:calc(var(--start) + var(--tile));right:calc(var(--end) + var(--tile))}
+.cover .d3 {left:12.11%;bottom:3.55%}
+.introduction {margin-top:var(--gap)}
+.arrival {grid-area:1 / 1 / 2 / 7}
+.arrival span:first-child {margin-left:calc(var(--step)*1.1)}
+.arrival span:nth-child(2) {margin-left:calc(var(--step)*.7)}
+.books {grid-area:1 / 7 / 2 / -1;width:54.76%;margin-left:-3.2%}
+.evening-photo {grid-area:2 / 7 / 3 / -1;width:31.3%;margin-left:58.68%}
+.prologue {grid-area:2 / 1 / 3 / 6}
+
+/* Купец. Левая и правая фотографии сохраняют свои пропорции. */
+.merchant {margin-top:calc(var(--rhythm)*.42)}
+#merchant {width:86.11%;margin-left:7.64%}
+.merchant .stair {margin-right:12.5%}
+.archive,.present {margin-top:calc(var(--gap)*.9)}
+.portrait {grid-column:1 / 5}
+.society {grid-column:7 / -1;margin-top:clamp(90px,8.1vw,140px)}
+
+/* Фасад. Нижний край рассказа совпадает с краем фото перед подписью. */
+.dates {margin-top:var(--rest)}
+#dates {width:88.2%;margin-left:5.7%}
+.facade {margin-top:var(--gap);grid-template-rows:auto 1fr}
+.house {grid-area:1 / 1 / 3 / 9}
+.first-house,.storage {grid-column:9 / -1;padding-left:var(--gutter)}
+.first-house {text-indent:0;text-wrap:balance}
+.storage {grid-row:2;align-self:end;margin-top:2.5rem;padding-bottom:clamp(31px,2.62vw,45px)}
+
+/* Конец 90-х. Диагональ занимает свободное место справа. */
+.nineties {margin-top:var(--rest)}
+.restoration {--start:20.16%;--end:8.68%}
+#nineties {width:63.264%;margin-left:7.15%}
+.restoration .d3 {left:var(--inset);top:90.45%}
+.nineties .stair {margin-top:clamp(48px,4vw,86px)}
+.nineties .stair span:first-child {margin-left:calc(2.25*var(--step))}
+
+/* Сегодня. Кафе слева, отражение на треть кадра ниже. */
+.today {margin-top:var(--rest)}
+#today {width:88.47%;margin-left:6.11%}
+.today .stair span:first-child {margin-left:calc(2.7*var(--step))}
+.cafe {grid-column:1 / 8}
+.mirror {grid-column:8 / -1;justify-self:end;width:clamp(84%,22rem,97%);margin-top:32%}
+@media(min-width:1251px) and (max-width:1410px) {
+  .mirror .tags {gap:.6em}
+  .mirror .tags span {padding-inline:.6em}
+}
+.chronicle + .contact {margin-top:var(--rhythm)}
+
+@media(max-width:1250px) {
+  .chronicle {--step:7vw}
+  .cover {--end:1%}
+  .chronicle .tags {font-size:.77rem;gap:.45em}
+  .chronicle .tags span {padding-inline:.65em;min-width:4.7em}
+  .prologue {grid-column-end:7}
+  .first-house,.storage {padding-left:0}
+  .nineties .stair {--step:5vw}
+}
+@media(min-width:761px) and (max-width:1100px) {
+  .chronicle {--inset:var(--edge);--step:6vw}
+  .arrival span:first-child {margin-left:var(--step)}
+  .arrival span:nth-child(2) {margin-left:calc(var(--step)*.5)}
+  .books {margin-left:0;width:58%}
+  .evening-photo {width:34%;margin-left:64%}
+  .prologue {padding-right:1rem}
+  .facade {grid-template-rows:auto auto}
+  .first-house {grid-area:1 / 9 / 2 / -1}
+  .house {grid-area:1 / 1 / 2 / 9}
+  .storage {grid-area:2 / 5 / 3 / -1;justify-self:end;padding:0;margin-top:2.5rem}
+  .chronicle .tags {font-size:11.5px}
+  .chronicle figcaption {font-size:13px}
+  .nineties .stair {margin-top:calc(var(--tile)*.87)}
+}
+@media(min-width:761px) and (max-width:940px) {
+  .portrait {grid-column-end:6;width:94%}
+  .cafe,.mirror {grid-row:1}
+  .cafe {width:92%}
+  .mirror {grid-column:7 / -1;width:91%;margin-top:27%}
+  .mirror .tags span {padding-inline:.5em}
+}
+@media(min-width:761px) and (max-width:880px) {
+  .merchant .stair {margin-right:var(--edge)}
+  .chronicle {--step:5vw}
+  .arrival span:first-child {margin-left:2ch}
+  .chronicle figcaption {gap:.6em}
+  .chronicle .tags span {min-width:3.5em}
+}
+@media(max-width:760px) {
+  .chronicle {
+    --inset:var(--edge);--gutter:3vw;--step:6.4vw;
+    --rest:clamp(5.5rem,18vw,7.5rem);--gap:clamp(2rem,7.8vw,3rem);
+    --tile:10.2vw;padding-top:calc(var(--nav-h) + clamp(32px,8.5vw,60px));
+  }
+  .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lead {font-size:clamp(14px,3.8vw,16px);line-height:1.32}
+  .copy {font-size:clamp(14px,3.75vw,16px);line-height:1.44}
+  .chronicle figcaption {font-size:clamp(11.5px,3.2vw,13px);line-height:1.2;gap:7px}
+  .chronicle .tags {font-size:clamp(11px,2.94vw,12.5px);gap:.5em}
+  .chronicle .tags span {padding-inline:.64em;min-width:4.2em}
+  .chronicle .heading:not(#nineties),.cover {width:92%;margin-inline:auto}
+  .cover .heading#then {width:100%;margin:0}
+  .cover {--start:5%;--end:0%}
+  .cover .d3 {left:9%;bottom:2.6%;width:12.5vw}
+  .introduction {margin-top:var(--gap)}
+  .arrival {grid-area:1 / 1 / 2 / -1;margin-bottom:var(--gap)}
+  .arrival span:first-child {margin-left:calc(2*var(--step))}
+  .arrival span:nth-child(2) {margin-left:var(--step)}
+  .books {grid-area:2 / 1 / 3 / -1;width:61%;justify-self:end;margin:0}
+  .evening-photo {grid-area:3 / 1 / 4 / -1;width:33%;margin:-14% 0 0}
+  .prologue {grid-area:4 / 1 / 5 / -1;justify-self:end;margin-top:var(--gap)}
+  .merchant {margin-top:var(--rest)}
+  .chronicle .stair {
+    margin:var(--gap) var(--inset) 0 auto;
+    max-width:min(calc(100% - 2*var(--inset)),53ch);
+  }
+  .archive,.present {margin-top:var(--gap);row-gap:clamp(44px,12.4vw,70px)}
+  .archive figure,.present figure {grid-column:1/-1;margin:0}
+  .portrait {width:72%;min-width:min(100%,15.5rem)}
+  .society {width:90%;min-width:min(100%,18.75rem);justify-self:end}
+  .facade {row-gap:var(--gap);grid-template-rows:auto auto auto}
+  .first-house {grid-area:1 / 1 / 2 / -1;max-width:46ch;justify-self:end}
+  .house {grid-area:2 / 1 / 3 / -1}
+  .storage {grid-area:3 / 1 / 4 / -1;margin:0;padding:0;justify-self:end}
+  #nineties {width:68%;margin-left:4%}
+  .restoration {--start:0%;--end:var(--inset);--tile:10.3vw}
+  .restoration .d3 {top:85%;width:13vw}
+  .nineties .stair {margin-top:14vw}
+  .mirror {width:73%;min-width:min(100%,20rem)}
+  .chronicle + .contact {margin-top:clamp(5.5rem,18vw,7.5rem)}
+}
+@media(max-width:560px) {
+  .chronicle .stair span {display:inline;text-wrap:inherit;margin:0}
+  .chronicle .stair {
+    text-indent:var(--step);text-wrap:balance;
+    width:auto;
+  }
+  .chronicle .stair span:first-child {margin:0}
+  .today .stair span:first-child {display:block;text-indent:calc(2*var(--step))}
+  .today .stair {text-indent:0}
+}
+@media(max-width:365px) {
+  .chronicle .tags span {padding-inline:.45em;min-width:3.5em}
+  .chronicle .tags {gap:.4em}
+  .arrival span:first-child {margin-left:clamp(10px,calc(90vw - 34ch),10vw)}
+  .arrival span:nth-child(2) {margin-left:clamp(5px,calc(45vw - 17ch),5vw)}
+}
+@media(max-width:380px) {
+  .merchant .stair {
+    text-indent:clamp(0px,calc(100vw - 352px),1.25rem);
+    letter-spacing:clamp(-.049em,calc(2vw - 7.08px),0px);
+  }
+}

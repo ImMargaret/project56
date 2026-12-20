@@ -1,0 +1,200 @@
+/* Вся видимая высота, включая область сворачиваемой адресной строки. */
+html:has(.inner) {scroll-behavior:auto;scroll-padding:0}
+.inner {overscroll-behavior-x:none}
+/* Размеры букв заданы самим SVG. Поля совпадают с остальными страницами. */
+.gallery-intro {padding-top:clamp(calc(var(--nav-h) + 38px),9.52vw,193px);
+  padding-bottom:clamp(44px,6.4vw,129px);overflow-anchor:none}
+.gallery-mast {position:relative}
+#title {width:min(88%,max(69%,135svh))}
+#title img {width:100%;height:auto;object-fit:contain}
+/* Два снимка в шахматном порядке на обложках галереи и афиши. */
+.stamps {position:absolute;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));user-select:none}
+.stamps span {display:block;position:relative;overflow:hidden;aspect-ratio:1}
+.stamps span:first-child {grid-column:2}
+.stamps span:last-child {grid-column:1}
+.stamps img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery-mast .stamps {width:min(20%,220px);right:0;top:10%}
+.gallery-mast .stamps span:first-child img {object-position:50% 34%}
+.gallery-mast .stamps span:last-child img {object-position:50% 83%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .stamps img {transition:transform .7s var(--speed)}
+  .stamps span:hover img {transform:scale(1.055)}
+}
+@media(max-width:760px) {
+  #title {width:87%}
+  .gallery-intro {padding-bottom:clamp(40px,11vw,70px)}
+}
+#exhibition {position:relative;overflow-anchor:none}
+.stage {position:sticky;top:0;height:100vh;height:100svh;isolation:isolate}
+#photos {
+  position:absolute;inset:0;overflow:hidden;overflow:clip;outline:none;touch-action:pan-y pinch-zoom;
+  user-select:none;-webkit-user-select:none;isolation:isolate;
+}
+.print {
+  display:block;position:absolute;top:0;left:0;transform-origin:0 0;
+  cursor:zoom-in;touch-action:pan-y pinch-zoom;contain:layout paint;
+}
+.print[hidden] {display:none}
+.print img {pointer-events:none;object-fit:contain}
+#photos.dragging,#photos.dragging .print {cursor:grabbing}
+[data-view=field] #photos {cursor:grab}
+[data-view=field] .stage>.meter {display:none}
+
+/* Высота кнопок учитывает зону нажатия за пределами чёрных плашек. */
+.modes,.legend,.meter {position:absolute;z-index:3}
+.modes {
+  right:var(--edge);top:calc(50% + var(--nav-h)/2);transform:translateY(-50%);
+  display:flex;align-items:center;gap:clamp(7px,.9vw,18px);font-size:clamp(14px,1.08vw,19px)
+}
+.modes button {min-height:44px;display:grid;place-items:center}
+.black-tag {
+  display:flex;align-items:center;justify-content:center;line-height:1;gap:.56em;padding:0 .88em;
+  height:2em;min-width:6.45em;white-space:nowrap;position:relative;
+  color:#d4d1cd;background:var(--ink);transition:color .22s,transform .4s var(--speed)
+}
+.black-tag svg {width:.86em;height:auto}
+[aria-pressed=true] .black-tag {color:var(--paper)}
+.black-tag::after {content:'';width:.36em;aspect-ratio:1;background:currentColor;border-radius:50%;opacity:0;transition:opacity .2s}
+[aria-pressed=true] .black-tag::after {opacity:1}
+[aria-pressed=false] .black-tag::after {display:none}
+[data-view=field] .modes {top:calc(var(--nav-h) + clamp(15px,1.8vw,37px));transform:none}
+#head.hidden:not(:has(:focus-visible)) + main [data-view=field] .modes {margin-top:calc(-1 * var(--nav-h))}
+[data-view=field] .modes {transition:margin-top .55s var(--speed)}
+.meter {
+  left:var(--edge);top:calc(50% + var(--nav-h)/2);transform:translateY(-50%);
+  display:grid;justify-items:center;align-items:center;gap:clamp(18px,5vh,72px)
+}
+.meter button {display:grid;place-items:center;min-height:44px;min-width:44px}
+.meter svg,#dismiss svg {width:clamp(22px,1.84vw,32px);fill:none;stroke:currentColor;stroke-width:1.2}
+.numbers {
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font:400 clamp(50px,5.1vw,100px)/1 Antarctic,serif;height:.88em;min-width:2.69em;
+}
+.numbers>span:not(.slash) {display:grid;place-items:center;min-width:.99em}
+.numbers {translate:0 .066em}
+.numbers .slash {font-size:.74em;margin:0 .16em}
+#dismiss svg,.meter svg {transition:transform .44s var(--speed)}
+@media(hover:hover) {
+  .modes button:hover .black-tag {transform:translateY(-2px)}
+  .meter button:first-child:hover svg {transform:translateY(-6px)}
+  .meter button:last-child:hover svg {transform:translateY(6px)}
+  #dismiss:hover svg {transform:rotate(90deg)}
+}
+.meter button:active svg {transform:translateY(0)}
+.modes button:active .black-tag {transform:none}
+
+/* Стрелки и выбор вида движутся вместе с первым кадром. */
+@media(min-width:761px) {
+  [data-view=film] .stage > :is(.meter,.modes) {top:calc(50% + var(--nav-h)/2 - var(--lift,0px))}
+}
+.inner footer {margin-top:clamp(84px,11.8vw,230px)}
+
+/* Крупный план. Снимок вписан в свободное поле между навигацией и миниатюрами. */
+#viewer {
+  --edge:5.6%;--rack:18.4%;--cap:clamp(27px,3.05vw,60px);
+  inset:0;margin:auto;width:100%;height:100%;max-height:100%;overflow:hidden;
+  background:var(--paper);color:var(--ink);user-select:none;touch-action:pinch-zoom;
+}
+#viewer[open] {animation:none}
+#viewer::backdrop {background:#fff;backdrop-filter:none}
+#dismiss {display:flex;align-items:center;gap:1em;min-height:44px;position:absolute;top:4.2%;right:var(--edge);z-index:5}
+#dismiss svg {width:20px}
+#viewer .meter {top:47%;gap:clamp(17px,4.4vh,58px)}
+#viewer .numbers {font-size:clamp(42px,4.55vw,90px)}
+#large {position:absolute;inset:7% 15.5% 7% 26%;display:grid;place-items:center}
+#large img {position:absolute;object-fit:contain;cursor:zoom-out;pointer-events:auto}
+.legend {left:var(--edge);bottom:7%;pointer-events:none;width:var(--rack)}
+.photo-lettering {width:min(100%,calc(var(--units) * var(--cap)));height:auto;overflow:visible;display:block;fill:#21201f}
+.photo-name {font:400 clamp(20px,2.12vw,42px)/1.04 'Anonymous Pro',monospace;text-wrap:balance;text-transform:uppercase}
+.thumbs {
+  position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:flex;
+  flex-direction:column;align-items:center;gap:clamp(3px,.62vh,9px)
+}
+.thumbs button {opacity:.36;width:clamp(32px,6.4vh,78px);aspect-ratio:1;position:relative;transition:opacity .32s}
+.thumbs button[aria-current=true] {opacity:1}
+.thumbs img {position:absolute;inset:0;pointer-events:none}
+@media(min-width:761px) and (max-width:1100px) {
+  .modes {gap:.8vw;font-size:clamp(12px,1.45vw,15px)}
+  .black-tag {padding-inline:.68em}
+  #viewer {--edge:4.4%;--rack:19.6%}
+  #viewer .numbers {font-size:4.9vw}
+  .photo-name {font-size:2.28vw}
+  #large {inset-inline:26% max(15%,calc(4.4% + 115px))}
+}
+@media(min-width:761px) and (max-height:650px) {
+  .meter,#viewer .meter {gap:clamp(8px,2.8vh,22px)}
+  .numbers,#viewer .numbers {font-size:min(5vw,10vh)}
+  .legend {bottom:5%}
+  #viewer {--cap:min(3vw,4.5vh)}
+  #viewer .meter {top:43%}
+  .photo-name {font-size:min(2vw,4.6vh)}
+  .thumbs button {width:min(6.6vh,44px)}
+  #dismiss {top:1%}
+  #large {right:max(15.5%,calc(var(--edge) + 116px))}
+}
+@media(max-width:760px) {
+  .stage {--dock:clamp(70px,20vw,100px);--safe:env(safe-area-inset-bottom,0px)}
+  @supports (height:100dvh) {
+    .stage {--extra:calc(100dvh - 100svh)}
+    #photos {overflow-clip-margin:0;clip-path:inset(0 0 calc(-1 * var(--extra)));overflow:visible}
+    .stage .modes,.stage>.meter,[data-view=field] .stage .modes {translate:0 var(--extra)}
+    [data-view=film] .stage::after {translate:0 var(--extra)}
+    .inner footer {--allowance:calc(100lvh - 100svh)}
+  }
+  [data-view=film] .stage::after {
+    content:"";position:absolute;z-index:2;inset:auto 0 0;height:calc(var(--dock) + var(--safe));
+    background:#ffffffc9;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);pointer-events:none
+  }
+  .stage .modes,[data-view=field] .stage .modes {
+    top:auto;margin-top:0!important;bottom:var(--safe);height:var(--dock);
+    transform:none;font-size:clamp(11px,3.05vw,15px);gap:clamp(5px,1.7vw,12px)
+  }
+  .black-tag {min-width:6.65em;height:2.2em;padding-inline:.64em;gap:.42em}
+  .stage>.meter,#viewer .meter {
+    display:flex;justify-content:center;align-items:center;gap:clamp(3px,1.7vw,14px);
+    top:auto;left:calc(var(--edge) - 10px);bottom:var(--safe);transform:none;height:var(--dock)
+  }
+  .meter button {min-width:38px}
+  .meter svg {width:20px}
+  .numbers,#viewer .numbers {font-size:clamp(28px,8vw,42px);height:1em;min-width:2.65em}
+  .inner footer {margin-top:calc(clamp(74px,19vw,123px) + var(--allowance,0px))}
+  #viewer {
+    --dock:clamp(90px,24vw,125px);--edge:5.15%;--safe:env(safe-area-inset-bottom,0px);
+    --cap:clamp(17px,5.6vw,30px);--rack:42%;--thumb:min(11.4vw,54px)
+  }
+  #viewer .meter {right:calc(var(--edge) - 10px);left:auto;gap:clamp(7px,2.6vw,22px)}
+  #viewer .legend {bottom:calc(var(--dock)/2 + var(--safe));transform:translateY(50%)}
+  .photo-name {font-size:clamp(16px,4.45vw,24px);line-height:1.07}
+  #dismiss {top:max(.45rem,env(safe-area-inset-top));right:var(--edge);font-size:.94rem}
+  #large {inset:max(64px,calc(48px + env(safe-area-inset-top))) 0 calc(var(--dock) + var(--safe) + var(--thumb) + 16px)}
+  .thumbs {
+    top:auto;bottom:calc(var(--dock) + var(--safe));left:50%;right:auto;transform:translateX(-50%);
+    flex-direction:row;gap:min(1.65vw,9px)
+  }
+  .thumbs button {width:var(--thumb)}
+}
+@media(max-width:365px) {
+  .meter button {min-width:32px}
+  .stage>.meter {gap:1vw}
+  .black-tag {min-width:6.25em;padding-inline:.52em;gap:.36em}
+  .numbers,#viewer .numbers {font-size:8vw}
+  .photo-name {font-size:4.35vw}
+}
+@media(max-height:520px) and (max-width:760px) {
+  .stage {--dock:58px}
+}
+@media(max-height:455px) and (min-width:500px) {
+  #viewer {--edge:4%;--cap:4.8vh;--rack:21%;--thumb:8vh}
+  #large {inset:5% max(18%,calc(4% + 93px)) 5% 27%}
+  #viewer .thumbs {top:55%;bottom:auto;left:auto;right:var(--edge);transform:translateY(-50%);flex-direction:column;gap:3px}
+  #viewer .thumbs button {width:var(--thumb)}
+  #viewer .meter {left:var(--edge);right:auto;top:42%;bottom:auto;display:grid;height:auto;transform:translateY(-50%);gap:2.5vh}
+  #viewer .meter button {min-height:36px}
+  #viewer .numbers {font-size:min(5.5vw,10vh)}
+  #viewer .legend {bottom:5%;transform:none}
+  .photo-name {font-size:min(2.5vw,4.5vh)}
+  #dismiss {font-size:13px;top:0;min-height:36px;gap:.5em}
+}
+@media(prefers-reduced-motion:reduce){
+  .inner *,.inner *::before,.inner *::after {transition:none!important;animation:none!important}
+}

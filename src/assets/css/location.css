@@ -1,0 +1,240 @@
+/* Панорама. Поля, знак, навигация, шрифт и подвал взяты из общей темы. */
+html {scroll-behavior:auto;scrollbar-gutter:stable}
+.location {overscroll-behavior-x:none}
+.atlas {
+  position:relative;height:100vh;height:100svh;min-height:440px;isolation:isolate;
+  overflow:hidden;overflow:clip;outline:none;
+  --floor:clamp(48px,7.3svh,97px);
+  --hsize:min(46vw,73svh,960px);
+  --mark:clamp(32px,2.52vw,46px);
+  --home:clamp(49px,4.25vw,80px);
+  --micro:clamp(14px,1.08vw,19px);
+}
+.view,.wash,.places,.overlay {position:absolute;inset:0;pointer-events:none}
+.view {user-select:none;-webkit-user-select:none}
+.atlas {touch-action:pan-y pinch-zoom}
+#city-plan {
+  position:absolute;inset:0;width:100%;height:100%;overflow:hidden;visibility:hidden;
+}
+.flight {
+  position:absolute;left:0;top:0;width:2400px;height:1500px;max-width:none;
+  transform-origin:0 0;visibility:hidden;object-fit:fill;
+}
+.water {
+  position:absolute;left:0;top:0;font:400 1rem/1 "Attack Type",serif;
+  letter-spacing:.21em;color:#504c46;text-transform:uppercase;white-space:nowrap;
+  opacity:0;transform-origin:0 0
+}
+.wash {
+  background:linear-gradient(to bottom,#fff 0%,#fff 6%,#ffffffde 11%,#fff0 25%,#fff0 50%,#ffffff45 62%,#ffffffe3 80%,#fff 93%),
+    radial-gradient(ellipse 66% 45% at 19% 91%,white 35%,#ffffffcf 54%,#fff0 100%);
+}
+.pin,.pin-copy {display:grid;place-items:center;position:absolute}
+.pin {
+  top:-22px;left:-22px;width:44px;height:44px;pointer-events:auto;border-radius:50%;
+  visibility:hidden;outline:none!important;--dia:var(--mark);z-index:1;
+}
+.pin::before {content:"";position:absolute;width:max(44px,var(--dia));height:max(44px,var(--dia));border-radius:100%}
+.pin span,.pin-copy {
+  width:var(--dia);height:var(--dia);border-radius:50%;display:grid;place-items:center;
+  position:absolute;background:#b74321;color:white;line-height:1;
+  font-size:calc(var(--dia)*.435);letter-spacing:-.03em;
+}
+.pin span {transition:transform .25s var(--speed),background .25s}
+.pin.house {--dia:var(--home);z-index:2}
+/* Оригинальный знак из шапки. Геометрия и пропорции совпадают. */
+.pin.house span,.pin-copy {color:#fff}
+.pin.house .signature,.pin-copy .signature {
+  width:67%;height:auto;color:#fff;fill:currentColor;pointer-events:none;
+  transform:translate(1%,-3.5%);
+}
+.pin em {
+  position:absolute;bottom:calc(22px + var(--dia)*.5 + 13px);padding:.26em .55em;
+  background:#fff;white-space:nowrap;line-height:1;font-size:var(--micro);font-style:normal;
+  pointer-events:none;opacity:0;transform:translateY(4px);transition:transform .23s var(--speed),opacity .16s ease
+}
+.pin[data-point="kremlin"] em {bottom:auto;top:calc(22px + var(--dia)*.5 + 13px)}
+.pin[data-point="fair"] em {left:calc(22px + max(-9vw,-7em))}
+.atlas:not(.near) .pin.house em,.pin:not(.is-active):focus-visible em {opacity:1;transform:none}
+.pin.is-active {z-index:3;--dia:clamp(46px,3.8vw,72px)}
+.pin.is-active.house {--dia:clamp(60px,5vw,86px)}
+@media(hover:hover) {
+  .pin:hover {z-index:5}
+  .pin:not(.is-active):hover em {opacity:1;transform:none}
+}
+.overlay {height:100%;z-index:4}
+.overlay :is(button,a) {pointer-events:auto}
+.caption {position:absolute;left:var(--edge);bottom:var(--floor)}
+.lettering {position:relative;width:var(--hsize);height:calc(var(--hsize)*.364);margin-bottom:clamp(10px,1.72svh,24px)}
+.atlas:not(.ready) .lettering img {transition:none}
+.lettering img {
+  position:absolute;inset:auto auto 0 0;width:100%;height:auto;
+  opacity:0;transform:translate3d(0,8px,0);transition:opacity 95ms,transform 0s 110ms
+}
+.lettering img:nth-of-type(3),.lettering img:nth-of-type(5) {width:119%}
+.lettering .on {opacity:1;transform:none;transition:opacity .17s 75ms ease-out,transform .28s 65ms var(--speed)}
+.line,.tag-link,.tag-link>span,.dismiss,.turns,.turns button,.numerals,#coords {
+  display:flex;align-items:center;
+}
+.line {gap:clamp(18px,2.3vw,52px);height:44px}
+.line p {pointer-events:auto}
+.tag-link {font-size:var(--micro,clamp(14px,1.08vw,19px));min-height:44px;width:fit-content}
+.tag-link>span {padding:0 .88em;height:2.08em;gap:.88em;color:white;background:var(--ink);line-height:1;white-space:nowrap;transition:background .2s}
+.tag-link svg,.turns svg,.dismiss svg {
+  fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .35s var(--speed)
+}
+.tag-link svg {width:1.52em;stroke-width:1.5}
+.dismiss {gap:1em;font-size:var(--micro,1rem);min-height:44px}
+.dismiss[hidden] {display:none}
+.dismiss svg {width:clamp(21px,1.8vw,32px)}
+#reset-map {position:absolute;right:var(--edge);top:calc(var(--nav-h) + 1.4svh)}
+.turns {position:absolute;bottom:calc(var(--floor) + 17px);right:calc(var(--edge) - .55em);gap:clamp(7px,1.2vw,24px)}
+.turns button {justify-content:center;min-height:50px;min-width:48px}
+.turns svg {width:clamp(32px,2.6vw,46px)}
+#prev {transform:rotate(180deg)}
+.numerals {
+  font:400 clamp(50px,5.1vw,100px)/1 Antarctic,serif;height:.88em;
+  justify-content:center;min-width:2.45em;translate:0 .065em;
+}
+.numerals span:not(.slash) {display:grid;place-items:center;min-width:.99em}
+.slash {font-size:.74em;margin:0 .16em}
+.source {
+  position:absolute;bottom:max(9px,1.2svh);right:var(--edge);padding:.4em 0;
+  color:var(--soft);font-size:clamp(10px,.8vw,14px);line-height:1;
+}
+.nojs {position:absolute;top:40%;left:var(--edge)}
+@media(hover:hover) {
+  .dismiss:hover svg {transform:rotate(90deg)}
+  .turns button:hover svg,.tag-link:hover svg {transform:translateX(4px)}
+}
+/* Нижняя стрелка продолжает центральную ось фирменного подвала. */
+.location footer {margin:0 auto;outline:none}
+.location .sign-small {color:#fff}
+.location footer nav a {transition:color .25s ease}
+.location footer nav a::after {display:none}
+@media(min-width:901px) and (max-width:1050px) {
+  .location .sign-small {top:34%;left:14%;width:28%}
+}
+@media(min-width:761px) and (max-width:900px) {
+  .location .sign-small {top:36%;left:16%;width:26.5%}
+}
+@media(max-width:760px) {
+  .location .half {padding-bottom:0;min-height:calc(22rem + 49vw)}
+  .location .sign-small {position:relative;margin:2rem 0 0 7.7%;inset:auto;width:34%}
+}
+.to-footer {
+  position:absolute;display:grid;place-items:center;bottom:clamp(1px,1.1svh,17px);
+  left:50%;transform:translateX(-50%);width:46px;height:44px;
+}
+.to-footer svg {height:39px;width:auto;transform:rotate(180deg);transition:transform .28s var(--speed)}
+@media(hover:hover){
+  .to-footer:hover svg {transform:translateY(4px) rotate(180deg)}
+}
+@media (max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .to-footer {left:calc(var(--edge) + 10px);bottom:max(0px,env(safe-area-inset-bottom,0px) / 2)}
+  .to-footer svg {height:31px}
+}
+@media (orientation:landscape) and (max-height:570px) {
+  .to-footer {bottom:0;left:55%}
+  .to-footer svg {height:27px}
+}
+@media (orientation:landscape) and (max-width:700px) {
+  .to-footer {left:calc(100% - var(--edge) + 8px);bottom:27%}
+}
+/* Карточка дома. Тот же план повторно используется из кэша. */
+#directions {width:min(86vw,1300px);max-height:91svh}
+#directions::backdrop {background:#211e1b54;backdrop-filter:none}
+#directions[open] {animation-duration:.25s}
+.address-card {display:grid;grid-template-columns:42% 58%;min-height:min(65svh,750px)}
+.close-plan {position:relative;overflow:hidden}
+.detail-plan {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.pin-copy {top:50%;left:50%;transform:translate(-50%,-50%);--dia:clamp(50px,4.5vw,72px)}
+.address-text {
+  position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(72px,6.6vw,112px) 10% clamp(40px,4.6vw,90px)
+}
+.address-text .dismiss {position:absolute;top:1em;right:7%;font-size:clamp(14px,1.08vw,19px)}
+.address-text h2 {width:100%;margin:clamp(19px,2.3vw,40px) 0}
+.address-text h2 img {display:block;width:100%;height:auto}
+.address-text p {max-width:37ch;line-height:1.3;text-wrap:pretty}
+#coords {font-size:.92em;min-height:44px;gap:.8em;margin-top:.62em;color:var(--soft);white-space:nowrap}
+.address-text .tag-link {margin-top:clamp(20px,3vw,65px)}
+.address-text .tag-link>span {height:2.45em}
+.address-text .tag-link svg {transform:rotate(-45deg)}
+@media(max-width:950px) {
+  .atlas {--hsize:min(51vw,70svh)}
+  .turns {gap:0}
+  .address-card {grid-template-columns:37% 63%}
+  .address-text {padding-inline:8%}
+}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .atlas {
+    --hsize:min(87vw,46svh);--floor:max(44px,env(safe-area-inset-bottom,0px) + 25px,5.5svh);
+    --mark:clamp(28px,7.45vw,38px);--home:clamp(42px,11vw,56px);--micro:clamp(13px,3.24vw,17px)
+  }
+  .wash {
+    background:linear-gradient(to bottom,#fff 5%,#fff0 22%,#fff0 47%,#ffffff44 56%,#ffffffeb 68%,#fff 79%)
+  }
+  .caption {bottom:var(--floor);right:var(--edge)}
+  .lettering {margin-bottom:clamp(9px,1.85svh,22px)}
+  .lettering img:nth-of-type(3),.lettering img:nth-of-type(5) {width:min(109%,89.6vw)}
+  .line {display:block;height:auto}
+  .line p {margin-bottom:clamp(9px,2.55svh,30px);font-size:clamp(15px,3.8vw,20px)}
+  .line .tag-link>span {height:2.28em;padding:0 .7em;gap:.55em}
+  .turns {bottom:var(--floor);right:calc(var(--edge) - 7px)}
+  .turns button {min-width:39px;min-height:44px}
+  .turns svg {width:26px}
+  .numerals {font-size:clamp(32px,8.85vw,51px)}
+  .source {font-size:10px;bottom:max(5px,env(safe-area-inset-bottom,0px)/2)}
+  .pin.house em {right:calc(22px - 6vw)}
+  .pin em {font-size:12px}
+  #reset-map {top:calc(var(--nav-h) + 4px);background:#fff9}
+  .dismiss {gap:.6em}
+}
+@media(max-width:380px) {
+  .numerals {font-size:28px}
+  .turns button {min-width:34px}
+  .turns svg {width:22px}
+  .line .tag-link>span {font-size:12px}
+}
+@media(max-width:710px) {
+  #directions {width:92vw;max-height:92svh}
+  .address-card {grid-template-columns:1fr}
+  .close-plan {height:clamp(115px,25svh,235px)}
+  .detail-plan {width:100%}
+  .address-text {position:static;padding:26px 7% 24px}
+  .address-text .dismiss {background:white;right:0;top:0;padding:0 12px}
+  .address-text .tag-link {font-size:13px;margin-top:10px}
+  .address-text p {font-size:15px}
+  .address-text h2 {margin:14px 0 18px;max-width:410px}
+}
+@media(orientation:landscape) and (max-height:570px) {
+  .atlas {--hsize:min(43vw,65svh);--floor:23px;min-height:320px;--home:38px;--mark:26px;--micro:12px}
+  .lettering {margin-bottom:0}
+  .line {gap:14px;font-size:13px}
+  .turns {bottom:var(--floor);gap:0}
+  .turns button {min-height:44px;min-width:36px}
+  .turns svg {width:24px}
+  .numerals {font-size:33px}
+  .source {font-size:9px;bottom:2px}
+  .pin em {font-size:11px}
+  .pin.is-active,.pin.is-active.house {--dia:40px}
+  .wash {background:linear-gradient(#fff 8%,#fff0 30%,#fff0 49%,#fff 85%),radial-gradient(ellipse 65% 45% at 10% 100%,white,#fff0)}
+  #reset-map {top:var(--nav-h);background:#fffc}
+}
+@media(prefers-reduced-motion:reduce) {
+  .location *,.location *::before,.location *::after {transition:none!important;animation:none!important}
+}
+
+@media (max-height:665px) and (orientation:portrait) {
+  .wash {background:linear-gradient(white 7%,#fff0 22%,#fff0 46%,#fffffff2 65%,white 73%)}
+  .atlas {--hsize:min(83vw,43svh)}
+}
+@media (max-width:530px) and (orientation:landscape) {
+  .turns {right:3%}
+  .line .tag-link>span {padding-inline:.6em;gap:.45em}
+  .line {gap:4px;flex-direction:column;align-items:start;height:auto}
+  .caption {bottom:1rem}
+  .line p {margin-top:5px}
+  .lettering {width:39vw;height:14.2vw}
+}

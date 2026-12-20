@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Афиша событий — Проект 56</title>
+  <meta name="description" content="Спектакли, выставки, концерты и фестивали в доме купца Башкирова. Афиша и архив событий «Проекта 56» в Нижнем Новгороде.">
+  <link rel="icon" href="assets/art/56.svg">
+  <script>
+    // При локальном запуске шрифт подключается только через @font-face.
+    if (location.protocol !== 'file:') {
+      const font = document.createElement('link');
+      Object.assign(font, {rel:'preload', as:'font', href:'assets/fonts/anonymous.woff', type:'font/woff', crossOrigin:'anonymous'});
+      document.head.append(font);
+    }
+  </script>
+  <link rel="preload" as="image" href="assets/art/afisha-title.svg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/afisha.css">
+  <script defer src="bundles/afisha.js"></script>
+</head>
+<body class="inner poster" id="top">
+  <a href="#archive" class="skip">К архиву событий</a>
+  <header id="head">
+    <nav class="head-links" aria-label="Основное меню">
+      <a href="./location.html">Локация</a>
+      <a href="./afisha.html" aria-current="page">Афиша</a>
+      <a href="https://vk.ru/56proekt" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      <a href="index.html" class="home-mark" aria-label="Проект 56, на главную"><svg viewBox="617 273 366 320" aria-hidden="true" focusable="false" class="art signature" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M645.542 358.428H782.476V375.051H644.662L630.45 437.805C651.581 418.264 672.338 409.62 703.905 409.62C757.882 409.62 800.058 447.199 800.058 500.412C800.058 554.203 755.56 592.098 705.636 592.098C679.433 592.098 659.216 582.081 642.758 573.989C614.915 559.075 619.622 586.32 619.622 592.098H617V472.973H619.622C619.622 545.103 649.399 589.433 705.636 589.433C752.84 589.433 784.04 542.827 784.04 500.412C784.04 450.865 747.729 415.779 703.905 415.779C668.418 415.779 653.318 421.216 626.188 444.544L645.542 358.428Z"/><path fill-rule="evenodd" d="M894.506 284.377L892.312 286.525C885.156 280.891 868.553 275.686 850.186 275.686C789.872 275.686 750.497 322.062 750.497 401.328C762.305 349.238 803.216 329.933 831.246 329.933C890.182 329.933 925.468 370.338 925.468 420.922C925.468 476.789 878.996 510.686 831.88 510.686C766.703 510.686 734.613 457.621 734.613 394.443C734.613 334.619 771.219 273 850.186 273C862.974 273 883.848 276.349 894.506 284.377ZM909.377 420.922C909.377 369.922 874.872 338.02 831.246 338.02C781.996 338.02 752.67 379.211 752.67 424.001C752.67 471.753 787.772 507.755 831.88 507.755C868.867 507.755 909.377 478.868 909.377 420.922Z"/><path fill-rule="evenodd" d="M818.484 563.198V539.918H835.054V563.198H832.331V542.485H821.252V563.198H818.484Z"/><path fill-rule="evenodd" d="M850.801 563.198V539.924H856.537C862.768 539.924 864.924 542.815 864.924 546.82C864.924 550.281 862.928 554.139 855.944 554.139H853.569V563.198H850.801ZM853.569 542.423V551.643H855.944C862.075 551.643 862.07 548.306 862.07 546.82C862.07 544.999 861.021 542.423 856.854 542.423H853.569Z"/><path fill-rule="evenodd" d="M888.271 539.629C894.895 539.629 898.402 544.548 898.402 551.547C898.402 558.68 894.713 563.478 888.271 563.478C881.914 563.478 878.074 559.243 878.074 551.547C878.074 544.314 881.528 539.629 888.271 539.629ZM888.271 542.149C894.029 542.149 895.498 546.887 895.498 551.547C895.498 556.689 893.71 560.997 888.271 560.997C882.884 560.997 880.974 556.883 880.974 551.547C880.974 545.976 883.018 542.149 888.271 542.149Z"/><path fill-rule="evenodd" d="M912.57 539.918H924.907V542.488H915.333V549.81H924.359V552.279H915.333V560.643H924.907V563.193H912.57V539.918Z"/><path fill-rule="evenodd" d="M939.441 539.918H942.211V551.269L951.989 539.918H955.104L945.511 551.263L955.589 563.194H952.269L942.211 551.377V563.194H939.441V539.918Z"/><path fill-rule="evenodd" d="M965.461 539.918H981.999V542.488H975.145V563.193H972.382V542.488H965.461V539.918Z"/></svg></a>
+      <a href="gallery.html">Галерея</a>
+      <a href="./booking.html">Бронь</a>
+      <a href="./history.html">История</a>
+    </nav>
+  </header>
+
+  <main class="block">
+    <div class="mast frame">
+      <h1 class="lettering"><img src="assets/art/afisha-title.svg" width="1075" height="295" alt="Афиша событий" fetchpriority="high"></h1>
+      <div class="stamps" aria-hidden="true">
+        <span><img src="media/history/lampshade-240.webp" width="240" height="240" alt="" draggable="false"></span>
+        <span><img src="media/history/candles-240.webp" width="240" height="240" alt="" draggable="false"></span>
+      </div>
+      <nav class="shortcuts" aria-label="Разделы афиши">
+        <a href="https://vk.ru/56proekt" rel="noopener noreferrer" target="_blank">Анонсы в ВК<svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="#archive">Архив<svg viewBox="0 0 24 24"><path d="M12 1v21m-8-8 8 8 8-8"/></svg></a>
+      </nav>
+    </div>
+
+    <section class="feature frame" aria-label="Событие крупным планом">
+      <a class="picture" href="#sad" data-open="sad" aria-label="Открыть спектакль Сад Химер">
+        <img src="media/full/02.webp" alt="Гостья в золотистой маске у красной портьеры" width="1320" height="1650" fetchpriority="high">
+      </a>
+      <div class="teaser">
+        <div class="line"><span>Из архива</span><span class="labels"><span>Спектакль</span><span>16+</span></span></div>
+        <h2><a href="#sad" data-open="sad"><img class="event-art" src="assets/art/playbill/sad.svg" alt="Сад Химер"></a></h2>
+        <div class="abstract">
+          <time datetime="2026-10-31T18:30+03:00">31 октября 2026 · 18:30</time>
+          <p>Готический спектакль Анастасии Голубевой. В&nbsp;клубах дыма под&nbsp;звуки григорианских хоралов распускается Цветок Познания.</p>
+          <a class="under" href="#sad" data-open="sad">О событии<svg viewBox="0 0 24 24"><path d="M1 12h21m-8-8 8 8-8 8"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="archive frame" id="archive" aria-labelledby="archive-head">
+      <div class="arc-header">
+        <h2 id="archive-head"><img src="assets/art/playbill/archive.svg" alt="Архив" width="499" height="119"></h2>
+        <div class="switch" role="group" aria-label="Вид архива">
+          <button type="button" data-layout="grid" aria-pressed="true"><span class="black-tag"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 3h7v5H0zM11 0h5v6h-5zM3 12h5v6H3zM11 10h7v5h-7z"/></svg>Сетка</span></button>
+          <button type="button" data-layout="list" aria-pressed="false"><span class="black-tag"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 2h18v2H0zM0 8h18v2H0zM0 14h18v2H0z"/></svg>Список</span></button>
+        </div>
+      </div>
+      <div id="program" data-layout="grid"></div>
+      <noscript><p>Все анонсы публикуем <a href="https://vk.ru/56proekt">во ВКонтакте</a>.</p></noscript>
+    </section>
+    <aside class="announcements frame" aria-label="Новые события">
+      <p>Ближайшие события</p>
+      <div>
+        <a class="under" href="https://vk.ru/56proekt" target="_blank" rel="noopener noreferrer">ВКонтакте<svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a class="under" href="https://dom-56-event.timepad.ru/" target="_blank" rel="noopener noreferrer">Timepad<svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div class="half">
+      <div class="foot-left">
+        <nav class="footlinks" aria-label="Разделы в подвале">
+          <p>Пространство</p>
+          <a href="index.html">Главная</a><a href="#top">Афиша</a>
+          <a href="index.html#about">О нас</a><a href="./booking.html">Аренда</a>
+          <a href="index.html#spaces">Залы</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <nav class="socials" aria-label="Социальные сети">
+          <p>Соцсети</p>
+          <a href="https://vk.ru/56proekt" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+          <a href="https://t.me/proekt56nn" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </nav>
+      </div>
+      <div class="foot-right">
+        <p class="tagline">Дом, в котором<br>происходит жизнь</p>
+        <form id="quick" autocomplete="off">
+          <label for="quickmail">Давайте обсудим ваше событие!</label>
+          <div><input id="quickmail" type="email" required autocomplete="email" maxlength="160" placeholder="Ваша почта">
+            <button type="submit">Продолжить</button>
+          </div>
+        </form>
+      </div>
+      <a href="index.html" class="sign-small" aria-label="Проект 56, на главную"><svg viewBox="136 7431 459 381" aria-hidden="true" focusable="false" class="art signature" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M172.025 7533.09H343.72V7552.91H170.922L153.102 7627.75C179.597 7604.45 205.623 7594.14 245.203 7594.14C312.883 7594.14 365.765 7638.96 365.765 7702.42C365.765 7766.57 309.971 7811.76 247.374 7811.76C214.52 7811.76 189.17 7799.82 168.535 7790.17C133.624 7772.38 139.526 7804.87 139.526 7811.76H136.238V7669.69H139.526C139.526 7755.72 176.861 7808.58 247.374 7808.58C306.561 7808.58 345.68 7753 345.68 7702.42C345.68 7643.33 300.152 7601.49 245.203 7601.49C200.709 7601.49 181.775 7607.97 147.758 7635.79L172.025 7533.09Z"/><path fill-rule="evenodd" d="M484.083 7444.81L481.332 7447.37C472.363 7440.65 451.553 7434.44 428.532 7434.44C352.933 7434.44 303.581 7489.75 303.581 7584.28C318.381 7522.16 369.659 7499.13 404.791 7499.13C478.662 7499.13 522.891 7547.32 522.891 7607.65C522.891 7674.27 464.642 7714.7 405.587 7714.7C323.894 7714.7 283.672 7651.41 283.672 7576.07C283.672 7504.72 329.553 7431.24 428.532 7431.24C444.561 7431.24 470.723 7435.23 484.083 7444.81ZM502.722 7607.65C502.722 7546.82 459.473 7508.78 404.791 7508.78C343.062 7508.78 306.304 7557.9 306.304 7611.32C306.304 7668.27 350.301 7711.2 405.587 7711.2C451.946 7711.2 502.722 7676.75 502.722 7607.65Z"/><path fill-rule="evenodd" d="M388.801 7777.4V7749.43H409.571V7777.4H406.158V7752.51H392.27V7777.4H388.801Z"/><path fill-rule="evenodd" d="M429.309 7777.4V7749.43H436.499C444.31 7749.43 447.011 7752.91 447.011 7757.72C447.011 7761.88 444.511 7766.52 435.756 7766.52H432.778V7777.4H429.309ZM432.778 7752.43V7763.52H435.756C443.441 7763.52 443.435 7759.51 443.435 7757.72C443.435 7755.53 442.12 7752.43 436.896 7752.43H432.778Z"/><path fill-rule="evenodd" d="M476.277 7749.08C484.58 7749.08 488.976 7754.99 488.976 7763.4C488.976 7771.97 484.352 7777.74 476.277 7777.74C468.309 7777.74 463.496 7772.65 463.496 7763.4C463.496 7754.71 467.826 7749.08 476.277 7749.08ZM476.277 7752.11C483.495 7752.11 485.336 7757.8 485.336 7763.4C485.336 7769.58 483.095 7774.76 476.277 7774.76C469.525 7774.76 467.131 7769.81 467.131 7763.4C467.131 7756.7 469.693 7752.11 476.277 7752.11Z"/><path fill-rule="evenodd" d="M506.738 7749.43H522.201V7752.52H510.201V7761.31H521.516V7764.28H510.201V7774.33H522.201V7777.4H506.738V7749.43Z"/><path fill-rule="evenodd" d="M540.418 7749.42H543.89V7763.07L556.146 7749.42H560.051L548.026 7763.06L560.659 7777.4H556.498L543.89 7763.2V7777.4H540.418V7749.42Z"/><path fill-rule="evenodd" d="M573.035 7749.43H593.765V7752.52H585.174V7777.4H581.711V7752.52H573.035V7749.43Z"/></svg></a>
+      <div class="axis">
+        <a href="#top" class="up" aria-label="Наверх страницы" title="Наверх">
+          <svg width="26" height="51" viewBox="0 0 26 51" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M13 46V5M5 15L13 5l8 10"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="event-heading">
+    <button type="button" id="dismiss" autofocus>Закрыть<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M3 21L21 3"/></svg></button>
+    <div class="meter" role="group" aria-label="Навигация по событиям">
+      <button type="button" data-step="-1" aria-label="Предыдущее событие">
+        <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 12l8-8 8 8M12 4v24"/></svg>
+      </button>
+      <div class="numbers" aria-hidden="true"><span id="view-number"></span><span class="slash">/</span><span id="view-amount"></span></div>
+      <button type="button" data-step="1" aria-label="Следующее событие">
+        <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 20l8 8 8-8M12 28V4"/></svg>
+      </button>
+    </div>
+
+    <div class="event-sheet">
+      <div class="main-image"></div>
+      <article class="brief">
+        <div class="event-copy">
+        <div class="line"><span>Из архива</span><span class="labels" id="detail-tags"></span></div>
+        <h2 id="event-heading"></h2>
+        <time id="when"></time>
+        <p id="description"></p>
+        <p class="address">Нижний Новгород<br>Большая Печёрская, 56</p>
+        </div>
+        <div id="outgoing"></div>
+      </article>
+    </div>
+    <div class="thumbs" role="group" aria-label="Другие события"></div>
+    <p id="view-spoken" class="sr" role="status" aria-atomic="true"></p>
+  </dialog>
+  <dialog id="details" aria-labelledby="info-head">
+    <div class="detail-body">
+      <button type="button" class="close" aria-label="Закрыть" autofocus></button>
+      <img id="info-photo" alt="">
+      <div class="detail-copy">
+        <h2 id="info-head"></h2>
+        <p id="info-copy"></p>
+        <a id="info-link" class="go"></a>
+        <a class="other-events" id="more-events" href="https://vk.ru/56proekt" rel="noopener noreferrer" target="_blank" hidden>Проект 56 во ВКонтакте</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="request-sheet" class="contact-area" aria-labelledby="request-title">
+    <button type="button" class="close" aria-label="Закрыть"></button>
+    <h2 id="request-title">ОБСУДИТЬ СОБЫТИЕ</h2>
+    <form class="inquiry" id="request" novalidate autocomplete="off">
+          <label class="field"><span class="sr">Электронная почта</span>
+            <input id="email" type="email" autocomplete="email" placeholder="Ваша почта" maxlength="160" required aria-describedby="notice">
+          </label>
+          <label class="field"><span class="sr">Номер телефона</span>
+            <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 999-99-99" maxlength="24" required aria-describedby="notice">
+          </label>
+          <div class="actions">
+            <label class="consent"><input id="consent" type="checkbox" required aria-describedby="notice"><span>Соглашаюсь на обработку персональных данных</span></label>
+            <button class="send" type="submit">Отправить</button>
+          </div>
+          <p id="notice" role="status" aria-live="polite"></p>
+        </form>
+  </dialog>
+</body>
+</html>
