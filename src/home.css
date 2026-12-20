@@ -38,7 +38,7 @@
 .triptych img {position:absolute;inset:0;opacity:0;transition:opacity .32s ease;transform:scale(1.015)}
 .triptych img.front {z-index:1;opacity:1;transform:none;transition:opacity .43s ease,transform .85s var(--speed)}
 .sections {position:relative;border-bottom:1px solid #211e1b40}
-.sections a {display:grid;grid-template-columns:10% 1fr;position:relative;align-items:center;line-height:1;width:100%;border-top:1px solid #211e1b40;padding:2.08% 0;color:var(--ink)}
+.sections a {display:grid;grid-template-columns:10% 1fr;position:relative;align-items:center;line-height:1;width:100%;border-top:1px solid #211e1b40;padding:2.08% 0;color:#757575}
 .ordinal {align-self:start;margin-top:19%;font-size:clamp(.74rem,.99vw,1.12rem);line-height:1;letter-spacing:-.03em}
 .sections .name {width:62.4%;color:inherit}
 .go {display:inline-flex;justify-content:center;align-items:center;text-align:center;color:var(--paper);background:var(--ink);min-height:44px;padding:.7em 1.3em;font-size:clamp(1rem,1.25vw,1.35rem);transition:background .28s}
@@ -129,9 +129,9 @@
 /* Активная строка меню остаётся на месте, сдвигается только надпись. */
 .sections a {transition:color .2s}
 .sections .name {transition:transform .32s var(--speed)}
-.sections a:active,.sections a.is-preview:focus-visible {color:#b74321;--label-shift:clamp(4px,.6vw,10px)}
+.sections a:active,.sections a.is-preview:focus-visible,.sections:not(:has(a:hover)) a:focus-visible {color:#000;--label-shift:clamp(4px,.6vw,10px)}
 @media (hover:hover) {
-  .sections a.is-preview:hover {color:#b74321;--label-shift:clamp(4px,.6vw,10px)}
+  .sections a.is-preview:hover,.sections:not(:has(a:focus-visible)) a:hover {color:#000;--label-shift:clamp(4px,.6vw,10px)}
 }
 .sections a .name {transform:translateX(var(--label-shift,0px))}
 html[data-keys] .sections a:focus-visible .name {opacity:1}
